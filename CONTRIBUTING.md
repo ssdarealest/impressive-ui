@@ -1,12 +1,31 @@
-# Adding a case study
+# Writing a study
 
-Choose a real interface with a decision other developers can reuse. Check the primary source. Link a commit for code or the relevant page for a live interface. Label any inference. Use original sample data and art, and avoid publishing private material.
+Start with a decision someone can get wrong. “Should sorting a queue notify a teammate?” is a useful starting question. “GitHub has a clean UI” gives a developer little to work with.
 
-1. Add a file named `case-<short-name>.md` inside the `skills/impressive-ui/references/` folder. Follow [Liner](skills/impressive-ui/references/case-liner.md) for a code study or [GOV.UK](skills/impressive-ui/references/case-errors.md) for a documented pattern.
-2. Use the four headings **Observed**, **Adapt**, **Trade-off** and **Verify**. Identify the concrete source detail, transfer it to another domain, describe a situation where it fails and give a reproducible check. Include a narrow layout, keyboard behavior and a relevant failure state.
-3. Add a row to [the skill](skills/impressive-ui/SKILL.md) and the [README](README.md). Revise the synthesis if the new study adds or contradicts a principle. Keep the entry point short and link directly to the new file.
-4. Add one self-contained experiment to [the examples](skills/impressive-ui/assets/examples.html). Give it a unique fragment, label controls, and cover the central interaction in [the browser test](tests/browser.py). Keep examples offline and avoid dependencies on accounts or credentials.
-5. Run the checks below. Review the actual screen, including focus, contrast, long content and reduced motion. Record what you tried in the pull request.
+## Choose the right home
+
+- [Overall](skills/impressive-ui/references/overall) holds reusable design guidance, comparisons, technical recipes and standards examples.
+- [Products](skills/impressive-ui/references/products) holds product-specific studies and their supporting notes. Use a descriptive file name such as `notion-database-views.md`. A second study of the same company should cover a distinct surface.
+
+## Gather evidence
+
+Prefer an implementation at a pinned revision, a dated release, an official design retrospective or a documented interaction. Link directly to the useful page or lines. Identify the version or date when a decision could have changed. For a claim about a live interaction, say how it was checked. A help article alone cannot establish current pixel values.
+
+Lead with a concrete detail that changes an implementation decision. Trace the action, name what changes and what stays put, and explain where that choice would fail. Use the format the evidence needs. A calculation, a short interaction sequence and a comparison of two releases all work. Include a check someone else can reproduce.
+
+Keep observations separate from proposed changes. Use original sample data and artwork. Never publish private material or make unsupported claims about outcomes.
+
+## Connect the study
+
+1. Link the file from [the entry point](skills/impressive-ui/SKILL.md) and [README](README.md). Update [the comparisons](skills/impressive-ui/references/overall/comparisons.md) where the new evidence changes a recommendation.
+2. In [the sketches](skills/impressive-ui/assets/examples.html), add an option with a stable value, a `data-ref` path relative to the references directory and a `data-source` URL used in the study. Add the matching article, a short note and the interaction. Keep existing fragment IDs working.
+3. Link the study back to the example with `../../assets/examples.html#your-key`. Keep the sample local and label any simulation.
+4. Add a behavioral assertion to [the browser checks](tests/browser.py). Test the changed state, a narrow width and a keyboard route. For a supporting note with no sketch, update the exclusions in [the structural check](tests/check.py).
+5. Ask an agent to choose a precedent from the task alone. Check that it can name a source, explain its limits and transfer a decision without copying the brand.
+
+## Run locally
+
+Use Python 3.10+ and the skills CLI. The browser suite uses Playwright and Chromium. Set `CHROMIUM_PATH` to use an existing Chromium executable.
 
 ```sh
 python3 tests/check.py
@@ -16,4 +35,4 @@ python3 -m playwright install chromium
 python3 tests/browser.py
 ```
 
-For a discovery check, ask an agent to pick a study from a task without naming the source. Then give it a counterexample. A good answer identifies the relevant observation, adapts it to the project and explains when to choose a different approach. Keep product evidence and recommendations separate.
+The structural test checks local paths and the correspondence between sketches, studies and source URLs. It cannot verify the content of a remote source. Open the evidence yourself before sending a change.

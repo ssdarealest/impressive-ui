@@ -1,6 +1,6 @@
 # Adapting the Liner starter
 
-Use this optional [scoped CSS](../assets/liner-ui.css) for a Liner-inspired surface. First map product tokens to the roles you need. Keep a separate focus color and preserve chart and status semantics.
+Use this optional [scoped CSS](../../assets/liner-ui.css) for a Liner-inspired surface. First map product tokens to the roles you need. Keep a separate focus color and preserve chart and status semantics.
 
 ## Plain CSS
 

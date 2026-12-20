@@ -1,81 +1,76 @@
 # Impressive UI
 
-A frontend design skill for coding agents and a field guide for developers. Start with the decision someone needs to make, study a real interface, then adapt one design choice to your own product.
+A frontend design skill for coding agents and a field guide for people building interfaces.
 
-[Overview](skills/impressive-ui/SKILL.md) · [Design process](skills/impressive-ui/references/design.md) · [Interactive examples](skills/impressive-ui/assets/examples.html) · [Review checklist](skills/impressive-ui/references/review.md)
+Try moving a GitHub Projects issue between status groups. Then try sorting the same table. Both actions move a row. Only one changes the issue. That difference tells you where to put a save indicator, what Undo should undo and what a teammate should see.
+
+The collection follows decisions like this through **16 product studies**, with a [comparison guide](skills/impressive-ui/references/overall/comparisons.md) for choosing between them.
 
 ## Install
 
-From the project where you want to use the skill, run the [skills CLI](https://github.com/vercel-labs/skills).
+Run the [skills CLI](https://github.com/vercel-labs/skills) in your project.
 
 ```sh
 npx skills add ssdarealest/impressive-ui
 ```
 
-For a specific agent, for example Codex, use `npx skills add ssdarealest/impressive-ui --skill impressive-ui -a codex`. Use `npx skills list` to check project installs. The pack has one entry point so the overview and all case studies travel together. Each study loads on demand.
+For Codex only, use `npx skills add ssdarealest/impressive-ui --skill impressive-ui -a codex`. Check project installs with `npx skills list`. The [entry point](skills/impressive-ui/SKILL.md) links directly to each study so agents can load just the relevant material.
 
-## Quick start
+## Try a real decision
 
-Ask for the outcome and any constraints. The agent can choose a relevant study by task.
+> Use impressive-ui to fix our team queue. A filter should stay private until someone publishes it. Reassigning an issue should update the record immediately. Compare Notion and GitHub Projects, then implement and test both paths.
 
-| Goal | Prompt |
+> Use impressive-ui to redesign the library. Let me browse a second album while the first one plays. Keep our colors and typography. Check what happens when the next track fails to start.
+
+> Audit our booking results with impressive-ui. Compare the price basis on the card, map, sort order and budget filter. Give me a reproducible mismatch if you find one. Leave the code unchanged.
+
+## 1. [Overall](skills/impressive-ui/references/overall)
+
+Start here for design decisions that recur across products.
+
+| Question | Guide |
 |---|---|
-| Create a page | “Use impressive-ui to build a homepage for our publishing API. Let visitors edit a title and see its URL. Use our existing formatter.” |
-| Improve a screen | “Polish the orders page with impressive-ui. Keep our theme, sort state and filters. Test the longest customer name at 320px.” |
-| Adapt a reference | “Use impressive-ui to translate this screenshot into our component library. Explain which mobile behaviors you inferred.” |
-| Review without edits | “Audit the checkout with impressive-ui. Rank failures by impact and give a reproduction and retest for each.” |
+| Which example fits my task? | [Seven comparisons](skills/impressive-ui/references/overall/comparisons.md) |
+| Why does this screen feel generic? | [Visual direction and screenshot analysis](skills/impressive-ui/references/overall/direction.md) |
+| How do I choose hierarchy, typography and responsive states? | [Design process](skills/impressive-ui/references/overall/design.md) |
+| What happens to late responses, unsaved edits and focus? | [Implementation recipes](skills/impressive-ui/references/overall/patterns.md) |
+| Does this navigation need an application menu? | [W3C disclosure example](skills/impressive-ui/references/overall/disclosure-navigation.md) |
+| What can a browser check for me? | [Diagnostic guide](skills/impressive-ui/references/overall/diagnostics.md) and [read-only script](skills/impressive-ui/scripts/inspect-ui.js) |
+| What should I verify before shipping? | [Review checklist](skills/impressive-ui/references/overall/review.md) |
 
-### Find a resource
+## 2. [Specific products](skills/impressive-ui/references/products)
 
-- [Visual direction](skills/impressive-ui/references/direction.md) shows four compositions for the same product and a method for translating a screenshot.
-- [Implementation recipes](skills/impressive-ui/references/patterns.md) cover wrapping toolbars, out-of-order search, interrupted saves and modal focus.
-- [Browser diagnostics](skills/impressive-ui/references/diagnostics.md) explain how to use the [read-only script](skills/impressive-ui/scripts/inspect-ui.js) in DevTools or a Playwright test. It flags potential problems for manual review.
-- For a hands-on tour, open the examples from a local checkout, then use Previous, Next or the study picker. Each example links to the full study.
+Each study links to the evidence behind it. A dated redesign describes that release. Product documentation describes supported behavior. The implementation advice and offline sketches are independent interpretations.
 
-### More prompts
+| Study | Question | Evidence |
+|---|---|---|
+| [Liner Desktop](skills/impressive-ui/references/products/liner-desktop.md) | Why does the icon stay steady while a track starts? | [Source code](https://github.com/tryliner/desktop/tree/188cbe889f20bf2ea6b03e33db93008d095b6298) |
+| [Spotify Desktop](skills/impressive-ui/references/products/spotify-desktop.md) | Which title changes when I browse another playlist? | [2023 desktop release](https://newsroom.spotify.com/2023-06-20/spotify-desktop-experience-redesign-your-library-now-playing-views-customize/) |
+| [Linear workspace](skills/impressive-ui/references/products/linear-workspace.md) | What moves when the browser replaces desktop navigation? | [Design retrospective](https://linear.app/now/how-we-redesigned-the-linear-ui) |
+| [Linear changelog](skills/impressive-ui/references/products/linear-changelog.md) | How much space should a bug fix get? | [Dated releases](https://linear.app/changelog/2026-12-03-linear-documents) |
+| [GitHub Projects](skills/impressive-ui/references/products/github-projects.md) | Does moving a row edit a view or a record? | [Product documentation](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout) |
+| [Notion database views](skills/impressive-ui/references/products/notion-database-views.md) | Who sees the new filter? | [Product documentation](https://www.notion.com/help/views-filters-and-sorts) |
+| [GitHub Command Palette](skills/impressive-ui/references/products/github-command-palette.md) | Which project will a shortcut act on? | [Keyboard walkthrough](https://docs.github.com/en/get-started/accessibility/github-command-palette) |
+| [GitHub Code Search](skills/impressive-ui/references/products/github-code-search.md) | Why did a file match if the text is missing? | [Query examples](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax) |
+| [Apple MacBook Air](skills/impressive-ui/references/products/apple-macbook-air.md) | What stays at the same scale when a variant changes? | [Product page](https://www.apple.com/macbook-air/) |
+| [Airbnb pricing](skills/impressive-ui/references/products/airbnb-price-display.md) | When is the cheaper night the more expensive trip? | [2023 and 2025 releases](https://news.airbnb.com/total-price-display-is-now-standard-globally) |
+| [Stripe Payment Element](skills/impressive-ui/references/products/stripe-payment-element.md) | Where did the wallet option go? | [Integration examples](https://docs.stripe.com/payments/payment-element) |
+| [Our World in Data](skills/impressive-ui/references/products/our-world-in-data.md) | Which date belongs beside a chart? | [Dataset and methods](https://ourworldindata.org/grapher/life-expectancy) |
+| [GOV.UK registration](skills/impressive-ui/references/products/govuk-register-to-vote.md) | Can someone decide to leave before starting? | [Service entry page](https://www.gov.uk/register-to-vote) |
+| [GOV.UK error summary](skills/impressive-ui/references/products/govuk-error-summary.md) | Which part of a date gets focus after an error? | [Component HTML](https://design-system.service.gov.uk/components/error-summary/) |
+| [Resend](skills/impressive-ui/references/products/resend.md) | What can visitors learn before they sign up? | [Developer homepage](https://resend.com/) |
+| [Storybook Controls](skills/impressive-ui/references/products/storybook-controls.md) | Which inputs would create impossible component states? | [Component example](https://storybook.js.org/docs/essentials/controls) |
 
-> Use impressive-ui to redesign our podcast library. Adapt Liner's featured item, keep our brand colors and restore the listener's place when they go back. Implement and test the narrow layout.
+For the original Liner theme, see the [integration notes](skills/impressive-ui/references/products/liner-theme.md) and [scoped CSS](skills/impressive-ui/assets/liner-ui.css).
 
-> Use impressive-ui to audit our settings form without changing code. Check the path from a failed save to a corrected field. Rank findings by impact and give retest steps.
+## Try the interactions offline
 
-> Use impressive-ui to design the order queue. Show which actions change shared records and which only change my view. Test sorting with keyboard input.
+Open [examples.html](skills/impressive-ui/assets/examples.html) from a local checkout with the adjacent stylesheet in place. GitHub displays the source. Use the picker or Previous and Next to browse 16 product adaptations and one W3C navigation exercise. Each example links to its study and an external source. Only the external links require a network connection.
 
-## Overview
+The sketches use sample data. They do not play audio, publish shared changes or process payments.
 
-**Choose what deserves emphasis.** A current episode warrants a large title. A comparison needs a shared scale. A dense queue benefits from stable columns. Make type, color and spacing serve that distinction.
+## Contribute
 
-**Keep evidence and action together.** Pair the choice with the product difference, required effort, metric definition or correction that makes it intelligible.
+[Contributing](CONTRIBUTING.md) covers source selection, examples and testing. Run `python3 tests/check.py` and `npx skills add . --list` from the repository root. [Browser tests](tests/browser.py) exercise the demos at four widths.
 
-**Design the way back.** A good path includes the user's second attempt. Preserve state through edits, filter changes, loading, navigation and recoverable failures.
-
-**Make the next step discoverable.** An editable example helps visitors see the result before they start. An explicit navigation control helps them browse. A command palette gives repeat users a faster path to familiar actions.
-
-## Case studies
-
-Each study separates source observations from a worked adaptation, explains a trade-off, and ends with a test. The source may be an implementation, a live page or a documented component. These are independent design analyses. They make no claims about measured product outcomes.
-
-| # | Study | Apply it to | Evidence |
-|---|---|---|---|
-| 01 | [Liner Desktop](skills/impressive-ui/references/case-liner.md) | Media library | [Source](https://github.com/tryliner/desktop/tree/188cbe889f20bf2ea6b03e33db93008d095b6298) |
-| 02 | [Apple MacBook Air](skills/impressive-ui/references/case-apple.md) | Product comparison | [Source](https://www.apple.com/macbook-air/) |
-| 03 | [GOV.UK registration](skills/impressive-ui/references/case-start.md) | Service onboarding | [Source](https://www.gov.uk/register-to-vote) |
-| 04 | [GOV.UK error summary](skills/impressive-ui/references/case-errors.md) | Form recovery | [Source](https://design-system.service.gov.uk/components/error-summary/) |
-| 05 | [GitHub Code Search](skills/impressive-ui/references/case-search.md) | Search and filters | [Source](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax) |
-| 06 | [GitHub Projects](skills/impressive-ui/references/case-table.md) | Data tables | [Source](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout) |
-| 07 | [Our World in Data](skills/impressive-ui/references/case-data.md) | Metric definition | [Source](https://ourworldindata.org/grapher/life-expectancy) |
-| 08 | [Stripe Payment Element](skills/impressive-ui/references/case-checkout.md) | Checkout | [Source](https://docs.stripe.com/payments/payment-element) |
-| 09 | [Linear changelog](skills/impressive-ui/references/case-linear.md) | Editorial feeds | [Source](https://linear.app/changelog) |
-| 10 | [Storybook Controls](skills/impressive-ui/references/case-controls.md) | Live previews | [Source](https://storybook.js.org/docs/essentials/controls) |
-| 11 | [Resend](skills/impressive-ui/references/case-landing.md) | Product homepage | [Source](https://resend.com/) |
-| 12 | [GitHub Command Palette](skills/impressive-ui/references/case-commands.md) | Keyboard actions | [Source](https://docs.github.com/en/get-started/accessibility/github-command-palette) |
-| 13 | [W3C disclosure navigation](skills/impressive-ui/references/case-navigation.md) | Responsive navigation | [Source](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) |
-
-Open [examples.html](skills/impressive-ui/assets/examples.html) from a local checkout or downloaded copy in a browser. GitHub displays the source. The thirteen interactive sketches work offline, with synthetic data and no build step. They isolate one idea each. They are independent examples, without production integrations or third-party artwork.
-
-For a Liner-inspired component, see the [scoped stylesheet](skills/impressive-ui/assets/liner-ui.css) and [integration notes](skills/impressive-ui/references/integration.md). The broader skill works with your existing design system.
-
-## Maintain the collection
-
-See [Contributing](CONTRIBUTING.md) for adding a study and updating the overview. Run `python3 tests/check.py` with Python 3.10+ and `npx skills add . --list` from the repository root. The optional [browser checks](tests/browser.py) use Python Playwright and Chromium.
-
-The pack follows the [Agent Skills format](https://agentskills.io/specification). Liner UI was the starting point. Product names belong to their respective owners. No affiliation or endorsement is implied.
+The pack follows the [Agent Skills format](https://agentskills.io/specification). Product names belong to their respective owners. No affiliation or endorsement is implied.

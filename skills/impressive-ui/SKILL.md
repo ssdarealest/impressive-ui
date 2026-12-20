@@ -1,61 +1,57 @@
 ---
 name: impressive-ui
-description: Use when building, redesigning, polishing or auditing frontend UI, including landing pages, dashboards, mobile layouts, design systems, accessibility reviews, screenshot-based implementations, Liner UI, and requests to make an interface feel less generic. Use for visual hierarchy, interaction states, responsive spacing and keyboard navigation.
+description: Use when building, redesigning, polishing or auditing frontend UI, translating a screenshot into code, or choosing design precedents for dashboards, landing pages, media libraries, forms, commerce, search, navigation, responsive layouts and interaction states. Use for Impressive UI, Liner UI or specific product case studies.
 ---
 
 # Impressive UI
 
-Design around the decision someone has to make. Give the screen a recognizable visual idea and make sure the task still works when images, motion, or the network fail.
+Start with the user's decision. Find the screen, inspect the actual data and follow the action through its next state. A screenshot of a queue can tell you its spacing. It cannot tell you whether dragging a row updates a shared record.
 
-## Choose the work
+## Work in the requested mode
 
-| Request | Do this | Deliver |
-|---|---|---|
-| Build or redesign | Inspect the route, real data, components and theme. Implement one complete path in the existing stack. | Working code, tested states and remaining risks. |
-| Polish or fix | Reproduce the defect. Identify the constraint or token responsible. Check another affected instance. | A scoped change and a before/after check under the same conditions. |
-| Audit only | Keep files unchanged. Separate observations from possible causes. Rank by task impact. | Each finding includes a location, reproduction, user impact, proposed fix and retest. |
-| Design advice or screenshot | Read [visual direction](references/direction.md). Separate visible evidence from assumptions about hidden states. | A concrete composition, its trade-off and behavior at smaller widths. |
+- **Build or redesign.** Identify the primary task, inspect the existing components, tokens and data flow, then implement a working path. Preserve the product's locale, permissions, URLs, filters and saved state. Include a realistic failure and recovery path.
+- **Polish or fix.** Reproduce the symptom. Check the constraint or component that causes it. Make the smallest change that addresses the cause and inspect a second affected instance.
+- **Audit only.** Leave the project unchanged. Rank findings by impact. Give the location, reproduction, observation, effect and retest. Label suspected causes until verified.
+- **Advice or screenshot.** Explain the composition and one trade-off. Separate what is visible from what you infer about other widths, keyboard behavior and hidden states.
 
-Follow the user's scope. For a narrow fix, go directly to the relevant [implementation recipe](references/patterns.md) or [diagnostic](references/diagnostics.md). Skip unrelated studies. If the project already has a design system, start with its primitives and vocabulary. Keep the product locale, permissions, URLs, filters, data contracts and saved state intact.
+## 1. Overall guidance
 
-## Turn the brief into a screen
+For a narrow fix, go directly to the applicable guide. For an open brief, choose the closest decision in [the comparison guide](references/overall/comparisons.md), then read one product study. Add another when the two designs make different choices that affect the task.
 
-1. Identify the audience, the primary action and the evidence needed to act. “Find the next overdue proof” gives a stronger starting point than “make it premium.” Infer from the current project when possible. Ask only when missing information would change the outcome materially.
-2. For open-ended work, choose a composition using [visual direction](references/direction.md). Decide what is visually dominant, what repeats, and what recedes. Use the case selector for one relevant precedent. Add a second for a distinct interaction problem. Keep observations separate from adaptations.
-3. Use [the design process](references/design.md) for type, color, layout, motion and state transitions. Build against real or explicitly labeled sample data. Make visible controls work. Provide a route through failure and back. Keep existing behavior unless explicitly changed.
-4. Inspect the result at a narrow and wide width. Check keyboard use and one realistic edge case. When a browser or the app is unavailable, identify the untested behavior. Report only meaningful choices, changes, checks and limits.
+- [Visual direction](references/overall/direction.md) covers composition and translating a screenshot to project tokens.
+- [Design process](references/overall/design.md) covers hierarchy, type, color, images, motion and states.
+- [Implementation recipes](references/overall/patterns.md) cover toolbars, stale results, failed saves and dialogs.
+- [Disclosure navigation](references/overall/disclosure-navigation.md) covers a short list of ordinary links.
+- [Diagnostics](references/overall/diagnostics.md) explain how to run the optional [read-only browser expression](scripts/inspect-ui.js) and confirm its findings.
+- [Review checklist](references/overall/review.md) covers keyboard use, narrow layouts, contrast and regressions.
 
-## Overview and case selector
+## 2. Specific products
 
-| When the user needs to… | Start here | Decision to carry over |
-|---|---|---|
-| Resume an item in a library | [Liner Desktop](references/case-liner.md) | Give the current item visual weight and keep the collection easy to scan. |
-| Compare product variants | [Apple MacBook Air](references/case-apple.md) | Show the difference at a common scale, beside the choice. |
-| Decide whether to begin | [GOV.UK registration](references/case-start.md) | Reveal effort and prerequisites before the commitment. |
-| Fix a failed account form | [GOV.UK error summary](references/case-errors.md) | Connect a summary to precise, recoverable fields. |
-| Narrow a broad search | [GitHub Code Search](references/case-search.md) | Let simple text grow into an editable query. |
-| Triage a queue | [GitHub Projects](references/case-table.md) | Separate the view people configure from the records they edit. |
-| Interpret a metric | [Our World in Data](references/case-data.md) | Keep the definition, period and source near the number. |
-| Choose a checkout method | [Stripe Payment Element](references/case-checkout.md) | Reveal only the selected method's requirements. |
-| Catch up on changes | [Linear changelog](references/case-linear.md) | Give major changes room and minor fixes a compact rhythm. |
-| Explore component variants | [Storybook Controls](references/case-controls.md) | Pair each editable property with immediate, reversible feedback. |
-| Understand a SaaS product quickly | [Resend](references/case-landing.md) | Show a real input and result before asking for commitment. |
-| Run a frequent action | [GitHub Command Palette](references/case-commands.md) | Scope suggestions, support dismissal and restore focus. |
-| Browse destinations on mobile | [W3C disclosure navigation](references/case-navigation.md) | Reveal a named group of ordinary links with a button. |
+| Design decision | Study |
+|---|---|
+| Why does the icon stay steady while a track starts? | [Liner Desktop](references/products/liner-desktop.md) |
+| Which title changes when I browse another playlist? | [Spotify Desktop](references/products/spotify-desktop.md) |
+| What moves when the browser replaces desktop navigation? | [Linear workspace](references/products/linear-workspace.md) |
+| How much space should a bug fix get? | [Linear changelog](references/products/linear-changelog.md) |
+| Does moving a row edit a view or a record? | [GitHub Projects](references/products/github-projects.md) |
+| Who sees the new filter? | [Notion database views](references/products/notion-database-views.md) |
+| Which project will a shortcut act on? | [GitHub Command Palette](references/products/github-command-palette.md) |
+| Why did a file match if the text is missing? | [GitHub Code Search](references/products/github-code-search.md) |
+| What stays at the same scale when a variant changes? | [Apple MacBook Air](references/products/apple-macbook-air.md) |
+| When is the cheaper night the more expensive trip? | [Airbnb pricing](references/products/airbnb-price-display.md) |
+| Where did the wallet option go? | [Stripe Payment Element](references/products/stripe-payment-element.md) |
+| Which date belongs beside a chart? | [Our World in Data](references/products/our-world-in-data.md) |
+| Can someone decide to leave before starting? | [GOV.UK registration](references/products/govuk-register-to-vote.md) |
+| Which part of a date gets focus after an error? | [GOV.UK error summary](references/products/govuk-error-summary.md) |
+| What can visitors learn before they sign up? | [Resend](references/products/resend.md) |
+| Which inputs would create impossible component states? | [Storybook Controls](references/products/storybook-controls.md) |
 
-## What the studies share
+## Apply a precedent
 
-- **Put evidence beside the choice.** A product comparison needs a common scale. A dashboard needs units and a baseline. A form needs a specific correction. Move that evidence before making the heading larger.
-- **Vary density by task.** Feature one item when resuming, align many when comparing, and narrow the reading column when explaining. Spend visual emphasis where it changes a decision.
-- **Preserve context across changes.** Keep a query editable, a draft recoverable, the preview visible and a return destination stable. Make edits that change shared records visibly different from local view preferences.
-- **Use one distinctive device.** Try a wide display face, an original illustration, a repeated alignment or a convincing live example. Carry it into a second detail. Keep routine controls familiar. Remove decoration that competes with the evidence.
-- **Match the shortcut to the audience.** A visitor needs a visible path and a believable sample. An experienced user may benefit from searchable actions. Preserve a visible route for both.
+Take the part of the example that explains the behavior. If browsing and playing can happen independently, use separate state for the selected collection and the playing track. The project may need a compact strip instead of Spotify's panels.
 
-## Resources and verification
+Cite the relevant source when the user asks for research or a comparison. Keep the date on historical examples. A product's documented feature, the author's interpretation and a proposed change to the user's app carry different levels of evidence. Never infer a conversion lift or accessibility result from a picture.
 
-Resolve paths from this skill directory. Load only the resources that apply.
+Resolve file paths from this skill directory. The [local sketches](assets/examples.html) demonstrate isolated decisions with sample data. Use [Liner integration](references/products/liner-theme.md) and the [scoped stylesheet](assets/liner-ui.css) only when adapting that theme.
 
-- For a Liner-inspired theme, read [integration notes](references/integration.md) before adapting the [scoped stylesheet](assets/liner-ui.css). Keep other projects' brand values.
-- Open [the offline examples](assets/examples.html) to try the studies. Their sample data and simulated interactions are for exploration.
-- On a development page, use [the read-only browser check](scripts/inspect-ui.js) with [instructions and limitations](references/diagnostics.md) to investigate page overflow, clipped controls and possible missing labels. Confirm each finding manually.
-- Use [the review checklist](references/review.md) and the project's relevant tests. Prioritize blocked actions or lost work, then slow or confusing behavior, then surface polish. A screenshot cannot confirm keyboard access, runtime errors or measured usability gains.
+Test the primary path, one recovery, a narrow and a wide layout, and keyboard access where applicable. Use the project's existing checks. Report what changed, what you actually verified and anything still uncertain.

@@ -1,6 +1,6 @@
 # Check a rendered page
 
-Use [inspect-ui.js](../scripts/inspect-ui.js) on a development or test page you can inspect. It is a browser expression with no dependencies. It reads the rendered DOM once and returns counts and up to eight structural selectors per category. It does not click, mutate the page, transmit anything, or include page text or field values in its report. Run it on demand. Reading geometry can be expensive on large pages.
+Use [inspect-ui.js](../../scripts/inspect-ui.js) on a development or test page you can inspect. It is a browser expression with no dependencies. It reads the rendered DOM once and returns counts and up to eight structural selectors per category. It does not click, mutate the page, transmit anything, or include page text or field values in its report. Run it on demand. Reading geometry can be expensive on large pages.
 
 ## Two ways to run it
 

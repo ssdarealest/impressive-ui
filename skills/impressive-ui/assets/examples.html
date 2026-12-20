@@ -101,6 +101,62 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 #guideNav button {border-color:currentColor}
 #pager {display:flex;gap:8px;flex-wrap:wrap}
 #pager button {font-size:.9rem}
+ #liner #resume {min-width:min(100%,132px)}
+#playState {color:var(--lu-secondary);min-height:1.5em}
+#liner .simulation {color:var(--lu-secondary);font-size:.9rem}
+#liner #failStart {accent-color:var(--lu-accent-ink)}
+#table td:first-child {padding-right:8px}
+#table #discardSort:disabled {opacity:.7;cursor:default}
+.studyLinks {display:flex;flex-wrap:wrap;gap:12px 20px}
+.studyLinks a {padding-block:6px}
+#workspace {background:#20212a;color:#f5f5fc}
+#workspace button {border-color:#a4a5b5}
+#workspace .shell {background:#2e303b;border:1px solid #5d606e;border-radius:10px;overflow:hidden}
+#workspace .shell>div {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
+#shellBar {background:#262730;color:#c7ccde}
+#workspace .shellTitle {border-bottom:1px solid #5d606e}
+#workspace .shellTitle strong {margin-inline-end:auto}
+#workList {padding:0;margin:0;list-style:none}
+#workList li {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:14px;border-bottom:1px solid #494b58;padding:12px 16px;max-width:none}
+#workList li:last-child {border:0}
+#workList code {color:#c6cafa;font-size:.82rem}
+#spotify {background:#131916;color:#f2f6f4}
+#spotify button {border-color:#828f87;min-width:0;text-align:left}
+#spotify [aria-pressed="true"] {background:#39463a;box-shadow:inset 4px 0 #b6efb1}
+#spotify .shelves {display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px}
+#spotify .shelves section {padding:18px;border-radius:10px;background:#242c28;min-width:0}
+.shelves section>* {display:block}
+.shelves section>*+* {margin-top:14px}
+#spotify #collection {background:#273a37}
+#spotify #playHere {background:#cbf9cd;color:#15231a;font-weight:650;border:none}
+#spotify #playHere:focus-visible {outline-color:#fff}
+#spotify #playingTitle {font:normal 1.6rem Georgia,serif}
+.record {height:108px;background:repeating-radial-gradient(circle at center,#dadaaf 0 3px,#b25732 4px 22px,#1c1f21 23px 26px,#414843 27px 28px,#1c1f21 29px 53px,#cf9768 54px 160px)}
+#notion {background:#fffefa}
+#notion .row {justify-content:flex-start}
+#notion #teamCount {margin-inline-start:auto}
+#notion #myTasks {margin:0;padding:0;list-style:none}
+#myTasks li {max-width:none;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid #d3d4ca;padding:13px 0}
+#myTasks li span {color:#535750}
+#saveView:disabled {opacity:.75;cursor:default}
+#airbnb {background:#fff;color:#272328;display:grid;gap:clamp(18px,5vw,50px);grid-template-columns:1fr 1fr;align-items:center}
+#airbnb .room {background:#f7e4d3;color:#903d35;border-radius:12px;padding:20px;align-self:stretch;display:grid;align-content:center;min-width:0}
+#airbnb .room h3 {font:normal clamp(2.2rem,5vw,4rem)/1.05 Georgia,serif;letter-spacing:-.05em}
+#airbnb .room small {padding-bottom:18px}
+#airbnb .stack {min-width:0;margin:0}
+#tripTotal {font-weight:650;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#breakdown {font-variant-numeric:tabular-nums}
+#breakdown .row {padding:10px 0;border-top:1px solid #dedad5}
+@media(max-width:820px) {
+  #spotify .shelves {grid-template-columns:minmax(0,1fr)}
+  #spotify .shelves section:first-child {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  #spotify .shelves section:first-child>* {margin:0}
+  #spotify .record {display:none}
+  #spotify .shelves section:last-child {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  #spotify #playingTitle {margin:0}
+  #airbnb {grid-template-columns:minmax(0,1fr)}
+  #notion #teamCount {margin-inline-start:0}
+}
 </style>
 </head>
 <body>
@@ -109,19 +165,23 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 <nav aria-label="Studies">
   <h2 id="title" aria-live="polite"></h2>
   <select id="picker" aria-label="Choose an example">
-    <option value="liner">01 / Liner Desktop</option>
-    <option value="apple">02 / Apple MacBook Air</option>
-    <option value="start">03 / GOV.UK registration</option>
-    <option value="errors">04 / GOV.UK error summary</option>
-    <option value="search">05 / GitHub Code Search</option>
-    <option value="table">06 / GitHub Projects</option>
-    <option value="data">07 / Our World in Data</option>
-    <option value="checkout">08 / Stripe Payment Element</option>
-    <option value="linear">09 / Linear changelog</option>
-    <option value="controls">10 / Storybook Controls</option>
-    <option value="landing">11 / Resend</option>
-    <option value="commands">12 / GitHub Command Palette</option>
-    <option value="navigation">13 / W3C Navigation</option>
+    <option value="liner" data-ref="products/liner-desktop.md" data-source="https://github.com/tryliner/desktop/tree/188cbe889f20bf2ea6b03e33db93008d095b6298">01 / Liner Desktop</option>
+    <option value="apple" data-ref="products/apple-macbook-air.md" data-source="https://www.apple.com/macbook-air/">02 / Apple MacBook Air</option>
+    <option value="start" data-ref="products/govuk-register-to-vote.md" data-source="https://www.gov.uk/register-to-vote">03 / GOV.UK registration</option>
+    <option value="errors" data-ref="products/govuk-error-summary.md" data-source="https://design-system.service.gov.uk/components/error-summary/">04 / GOV.UK error summary</option>
+    <option value="search" data-ref="products/github-code-search.md" data-source="https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax">05 / GitHub Code Search</option>
+    <option value="table" data-ref="products/github-projects.md" data-source="https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-table-layout">06 / GitHub Projects</option>
+    <option value="data" data-ref="products/our-world-in-data.md" data-source="https://ourworldindata.org/grapher/life-expectancy">07 / Our World in Data</option>
+    <option value="checkout" data-ref="products/stripe-payment-element.md" data-source="https://docs.stripe.com/payments/payment-element">08 / Stripe Payment Element</option>
+    <option value="linear" data-ref="products/linear-changelog.md" data-source="https://linear.app/changelog/2026-12-03-linear-documents">09 / Linear changelog</option>
+    <option value="controls" data-ref="products/storybook-controls.md" data-source="https://storybook.js.org/docs/essentials/controls">10 / Storybook Controls</option>
+    <option value="landing" data-ref="products/resend.md" data-source="https://resend.com/">11 / Resend</option>
+    <option value="commands" data-ref="products/github-command-palette.md" data-source="https://docs.github.com/en/get-started/accessibility/github-command-palette">12 / GitHub Command Palette</option>
+    <option value="navigation" data-ref="overall/disclosure-navigation.md" data-source="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/">13 / W3C Navigation</option>
+    <option value="workspace" data-ref="products/linear-workspace.md" data-source="https://linear.app/now/how-we-redesigned-the-linear-ui">14 / Linear Workspace</option>
+    <option value="spotify" data-ref="products/spotify-desktop.md" data-source="https://newsroom.spotify.com/2023-06-20/spotify-desktop-experience-redesign-your-library-now-playing-views-customize/">15 / Spotify Desktop</option>
+    <option value="notion" data-ref="products/notion-database-views.md" data-source="https://www.notion.com/help/views-filters-and-sorts">16 / Notion Views</option>
+    <option value="airbnb" data-ref="products/airbnb-price-display.md" data-source="https://news.airbnb.com/total-price-display-is-now-standard-globally">17 / Airbnb Pricing</option>
   </select>
   <div id="pager"><button id="prev">Previous</button><button id="next">Next</button></div>
 </nav>
@@ -131,10 +191,12 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
     <div class="stack">
       <h3>After<br><span>the rain</span></h3>
       <p>Saigon, 5 AM · 12 min left</p>
-      <button id="resume" class="lu-primary">▶ &nbsp; Resume</button>
+      <button id="resume" class="lu-primary" aria-busy="false">▶ &nbsp; Resume</button>
+      <p role="status" id="playState">Paused</p>
     </div>
     <svg aria-hidden="true" viewBox="0 0 380 260" fill="none" stroke="currentColor" stroke-width="1.6" id="rings"></svg>
   </div>
+  <label class="simulation"><input id="failStart" type="checkbox"> Simulate a failed start</label>
   <div class="row last"><span>Up next &nbsp; / &nbsp; First ferry</span><span>08:30</span></div>
 </article>
 <article id="apple" hidden>
@@ -148,7 +210,7 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   <div id="intro" class="stack">
     <h3>Apply for studio access</h3>
     <p>For students who have completed the workshop induction. Allow about five minutes for this sample application.</p>
-    <p>Have your student ID and induction date ready.</p>
+    <p>Your student ID speeds up lookup. You can continue without it.</p>
     <button class="solid" id="begin">Start application →</button>
   </div>
   <div id="step" hidden class="stack">
@@ -177,10 +239,11 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 </article>
 <article id="table" hidden>
   <h3>Print queue</h3>
-  <p>Sort by deadline. The jobs keep their original dates.</p>
+  <p>Sort by deadline, mark Coast done, then discard the sort.</p>
   <table><thead><tr><th scope="col">Proof</th><th scope="col" aria-sort="none"><button id="sort">Due date ↕</button></th></tr></thead>
-    <tbody><tr><td>Coast</td><td>14 Jun</td></tr><tr><td>Orchid</td><td>08 Jun</td></tr><tr><td>High tide</td><td>21 Jun</td></tr></tbody>
+    <tbody><tr><td>Coast<label><input type="checkbox" id="markDone"> Done</label></td><td>14 Jun</td></tr><tr><td>Orchid</td><td>08 Jun</td></tr><tr><td>High tide</td><td>21 Jun</td></tr></tbody>
   </table>
+  <div class="row"><span id="viewNotice" role="status">Original order</span><button id="discardSort" disabled>Discard sort</button></div>
 </article>
 <article id="data" hidden>
   <div class="row"><small>Support / First response</small><select id="period" aria-label="Month"><option>June</option><option>May</option></select></div>
@@ -253,23 +316,90 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   <h3>Find your next pattern.</h3>
   <p>Open the list to jump to another study, or press Escape to stay here.</p>
 </article>
+<article id="workspace" hidden>
+  <div class="row"><h3>One workspace, two hosts</h3><button id="toggleBar" aria-pressed="true" aria-controls="shellBar">Desktop controls</button></div>
+  <div class="shell">
+    <div id="shellBar"><span aria-hidden="true">← &nbsp; → &nbsp; /</span><span>Studio · Desktop</span></div>
+    <div class="shellTitle"><strong>Production</strong><small>3 open issues</small></div>
+    <ul id="workList">
+      <li><code>PR-41</code>Check the final print margins</li>
+      <li><code>PR-42</code>Replace missing typefaces</li>
+      <li><code>PR-43</code>Approve the cover</li>
+    </ul>
+  </div>
+</article>
+<article id="spotify" hidden>
+  <div class="shelves">
+    <section><small>Library</small>
+      <button id="firstAlbum" aria-pressed="true">Morning tape</button>
+      <button id="otherAlbum" aria-pressed="false">Night signals</button>
+    </section>
+    <section id="collection">
+      <small>Browsing</small>
+      <h3 id="albumTitle">Morning tape</h3>
+      <button id="playHere">Play First ferry</button>
+    </section>
+    <section>
+      <small>Now playing</small>
+      <div class="record" aria-hidden="true"></div>
+      <strong id="playingTitle" role="status">First ferry</strong>
+    </section>
+  </div>
+</article>
+<article id="notion" hidden>
+  <h3>Shared production queue</h3>
+  <div class="row">
+    <label><input id="mineOnly" type="checkbox"> Assigned to me</label>
+    <button id="saveView" class="solid" disabled>Save for everyone</button>
+  </div>
+  <div class="row" role="status"><strong id="myCount">My screen · 3 rows</strong><span id="teamCount">Teammate’s screen · 3 rows</span></div>
+  <ul id="myTasks">
+    <li>Review cover <span>Alex (me)</span></li>
+    <li id="theirTask">Check margins <span>Jo</span></li>
+    <li>Sign off proof <span>Alex (me)</span></li>
+  </ul>
+  <p id="viewState">Showing the shared view.</p>
+</article>
+<article id="airbnb" hidden>
+  <div class="room">
+    <small>Stay estimate / USD</small>
+    <h3>Courtyard room</h3>
+    <p>$28 per night</p>
+  </div>
+  <div class="stack">
+    <label for="stayLength">Length of stay</label>
+    <select id="stayLength"><option value="3">3 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select>
+    <details>
+      <summary id="tripTotal">$160 total before taxes</summary>
+      <div id="breakdown">
+        <div class="row"><span id="nightCount">$28 × 5 nights</span><span id="nightAmount">$140</span></div>
+        <div class="row"><span>Example service fee</span><span>$20</span></div>
+      </div>
+    </details>
+    <p id="tripChange" role="status">5 nights · fixed $20 fee included</p>
+  </div>
+</article>
 <footer>
   <p id="note"></p>
-  <a id="study">Read the case study</a>
+  <div class="studyLinks"><a id="study">Read the study</a><a id="source" target="_blank" rel="noopener noreferrer">Original source</a></div>
 </footer>
 </main>
 <script>
 const get = id => document.getElementById(id);
 const studies = {
+  workspace: ["Workspace layout", "Toggle the desktop row. Watch the left edge of the title and the issue IDs as the host changes."],
+  spotify: ["Browse while listening", "Open Night signals and check the current track before choosing Play. This example simulates playback."],
+  notion: ["Personal filters", "Filter the queue, save the view and clear the filter. Both counts are simulated. The records stay intact."],
+  airbnb: ["Trip pricing", "Open the breakdown and change the stay length. This example uses the 2023 guide’s numbers and an illustrative fixed fee."],
   landing: ["Product homepage", "Replace the title to see a URL slug. This formatter runs locally and does not reserve an address."],
   commands: ["Command palette", "Filter the actions, then use Tab and Enter to change the list density. Escape returns to the launcher."],
-  navigation: ["Site navigation", "Browse guides reveals ordinary links. Try Tab and Escape. The page expands in place."],
-  liner: ["Media library", "Try the theme switch. The title and Resume action carry the hierarchy even without artwork. Playback is simulated."],
+  navigation: ["Site navigation", "Open Browse guides to reveal ordinary links. Try Tab and Escape. The page expands in place."],
+  liner: ["Media library", "Simulate a failed start, press Resume twice, then Retry. Notice how the button keeps its width. No audio plays."],
   apple: ["Product comparison", "Choose a print. Both sheets stay at the same scale so the size difference remains visible."],
   start: ["Service onboarding", "Start, select a studio and go back. Your choice survives a second look at the requirements."],
   errors: ["Form recovery", "Submit an empty field, then follow the error link. This sample keeps edits in memory."],
   search: ["Search and filters", "Search for Pier and limit the year to 2025. Remove the filter without losing the search."],
-  table: ["Data tables", "Sort the queue twice. Only the view changes, and the column reports its current direction."],
+  table: ["Data tables", "Discarding the sort restores the original row order. The simulated record edit stays in place."],
   data: ["Metric definition", "Switch months. When a prior period is missing, the comparison says so."],
   checkout: ["Checkout", "Change methods. The instructions change while the total stays visible. No transaction is possible."],
   linear: ["Editorial feeds", "Expand the fixes. One change gets a full explanation and smaller ones share a compact list."],
@@ -281,7 +411,9 @@ function display() {
   document.querySelectorAll('article').forEach(el => el.hidden = el.id !== id);
   get('picker').value = id;
   [get('title').textContent, get('note').textContent] = studies[id];
-  get('study').href = '../references/case-' + id + '.md';
+  const link = get('picker').selectedOptions[0].dataset;
+  get('study').href = '../references/' + link.ref;
+  get('source').href = link.source;
   document.title = studies[id][0] + ' · Impressive UI';
 }
 function choose(id) {
@@ -313,9 +445,28 @@ get('theme').onclick = () => {
   get('theme').textContent = dark ? 'Dark theme' : 'Light theme';
 };
 let playing = false;
-get('resume').onclick = () => {
-  playing = !playing;
-  get('resume').textContent = playing ? 'Ⅱ  Pause' : '▶  Resume';
+const resume = get('resume');
+resume.onclick = () => {
+  if (resume.getAttribute('aria-busy') === 'true') return;
+  if (playing) {
+    playing = false;
+    resume.textContent = '▶  Resume';
+    get('playState').textContent = 'Paused';
+    return;
+  }
+  const fail = get('failStart').checked;
+  get('failStart').checked = false;
+  resume.setAttribute('aria-busy', 'true');
+  resume.setAttribute('aria-disabled', 'true');
+  resume.textContent = 'Starting…';
+  get('playState').textContent = 'Connecting';
+  setTimeout(() => {
+    playing = !fail;
+    resume.setAttribute('aria-busy', 'false');
+    resume.removeAttribute('aria-disabled');
+    resume.textContent = fail ? '▶  Retry' : 'Ⅱ  Pause';
+    get('playState').textContent = fail ? 'Start failed. Try again.' : 'Playing';
+  }, 700);
 };
 for (const id of ['small', 'large']) {
   get(id).onclick = () => {
@@ -371,7 +522,18 @@ function search() {
 get('query').oninput = get('year').onchange = search;
 get('clear').onclick = () => { get('year').checked = false; search(); };
 search();
+const originalRows = Array.from(document.querySelector('#table tbody').rows);
+get('discardSort').onclick = () => {
+  document.querySelector('#table tbody').append(...originalRows);
+  get('sort').parentElement.setAttribute('aria-sort', 'none');
+  get('sort').textContent = 'Due date ↕';
+  get('viewNotice').textContent = 'Original order';
+  get('discardSort').disabled = true;
+  get('sort').focus();
+};
 get('sort').onclick = () => {
+  get('viewNotice').textContent = 'Unsaved view';
+  get('discardSort').disabled = false;
   const head = get('sort').parentElement;
   const asc = head.getAttribute('aria-sort') !== 'ascending';
   head.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
@@ -455,6 +617,49 @@ get('destinations').onclick = e => {
   showLinks(false);
   choose(link.hash.slice(1));
   get('picker').focus();
+};
+
+get('toggleBar').onclick = () => {
+  get('shellBar').hidden = !get('shellBar').hidden;
+  get('toggleBar').setAttribute('aria-pressed', String(!get('shellBar').hidden));
+};
+let browsedTrack = 'First ferry';
+for (const id of ['firstAlbum', 'otherAlbum']) {
+  get(id).onclick = () => {
+    const night = id === 'otherAlbum';
+    get('firstAlbum').setAttribute('aria-pressed', String(!night));
+    get('otherAlbum').setAttribute('aria-pressed', String(night));
+    browsedTrack = night ? 'Dusk' : 'First ferry';
+    get('albumTitle').textContent = get(id).textContent;
+    get('playHere').textContent = 'Play ' + browsedTrack;
+  };
+}
+get('playHere').onclick = () => { get('playingTitle').textContent = browsedTrack; };
+
+let sharedFilter = false;
+function renderView() {
+  const mine = get('mineOnly').checked;
+  get('theirTask').hidden = mine;
+  get('saveView').disabled = sharedFilter === mine;
+  get('myCount').textContent = 'My screen · ' + (mine ? 2 : 3) + ' rows';
+  get('teamCount').textContent = 'Teammate’s screen · ' + (sharedFilter ? 2 : 3) + ' rows';
+  get('viewState').textContent = mine === sharedFilter
+    ? 'Showing the shared view.' : 'Only you see this change.';
+}
+get('mineOnly').onchange = renderView;
+get('saveView').onclick = () => {
+  sharedFilter = get('mineOnly').checked;
+  renderView();
+  get('mineOnly').focus();
+};
+
+get('stayLength').onchange = () => {
+  const nights = Number(get('stayLength').value);
+  const subtotal = 28 * nights;
+  get('nightCount').textContent = '$28 × ' + nights + ' nights';
+  get('nightAmount').textContent = '$' + subtotal;
+  get('tripTotal').textContent = '$' + (subtotal + 20) + ' total before taxes';
+  get('tripChange').textContent = nights + ' nights · fixed $20 fee included';
 };
 </script>
 </body>

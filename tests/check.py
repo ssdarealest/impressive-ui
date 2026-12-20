@@ -11,30 +11,37 @@ name = fields['name']
 assert name == skill.name and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', name) and len(name) <= 64
 assert 1 <= len(fields['description']) <= 1024
 assert len(body.splitlines()) < 500
-cases = sorted((skill / 'references').glob('case-*.md'))
-assert len(cases) >= 13
+refs = skill / 'references'
+assert sorted(p.name for p in refs.iterdir()) == ['overall', 'products'], 'Split the reference library'
+cases = list((refs / 'products').glob('*.md'))
+cases.remove(refs / 'products/liner-theme.md')
+assert len(cases) >= 16
 examples = (skill / 'assets/examples.html').read_text(encoding='utf8')
-keys = [f.stem.removeprefix('case-') for f in cases]
+routes = re.findall(r'<option value="([a-z-]+)" data-ref="([^"]+)" data-source="([^"]+)">', examples)
+keys = sorted(key for key, _, _ in routes)
+assert len(set(keys)) == len(keys)
 assert sorted(re.findall(r'<article id="([a-z-]+)"', examples)) == keys
-assert sorted(re.findall(r'<option value="([a-z-]+)">', examples)) == keys
-assert len(re.findall(r' id="([^"]+)"', examples)) == len(set(re.findall(r' id="([^"]+)"', examples)))
+assert sorted(re.findall(r'<option value="([a-z-]+)"', examples)) == keys
+ids = re.findall(r' id="([^"]+)"', examples)
+assert len(ids) == len(set(ids))
 readme = (root / 'README.md').read_text(encoding='utf8')
-for file in cases:
+assert {refs / path for _, path, _ in routes} == {*cases, refs / 'overall/disclosure-navigation.md'}
+for key, path, url in routes:
+    file = refs / path
     content = file.read_text(encoding='utf8')
-    key = file.stem.removeprefix('case-')
-    assert f'../assets/examples.html#{key})' in content, file
-    assert file.name in body and file.name in readme, file
-    assert '](https://' in content, file
-    for section in ['Observed', 'Adapt', 'Trade-off', 'Verify']:
-        assert f'## {section}' in content, (file, section)
+    assert f'../../assets/examples.html#{key})' in content, file
+    assert path in body and path in readme, file
+    assert url.startswith('https://') and f']({url})' in content, file
 for file in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)', file.read_text(encoding='utf8')):
         if link.startswith(('https://', '#')):
             continue
         target = (file.parent / link.split('#')[0]).resolve()
-        assert target.is_file(), (file, link)
+        assert target.is_file() or target in {refs / 'overall', refs / 'products'}, (file, link)
+        if target.name == 'examples.html' and '#' in link:
+            assert link.split('#')[1] in keys, (file, link)
         assert target.is_relative_to(skill if skill in file.parents else root), link
 for file in skill.rglob('*'):
     if file.is_file() and file.name != 'SKILL.md':
         assert file.relative_to(skill).as_posix() in body, file
-print(f'{name} · {len(cases)} indexed studies · metadata and local links OK')
+print(f'{name} · {len(cases)} product studies · {len(routes)} interactive examples · metadata and local links OK')

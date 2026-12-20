@@ -1,6 +1,6 @@
 # W3C disclosure navigation · Reveal a group of destinations
 
-[Source](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) · [Try the adaptation](../assets/examples.html#navigation)
+[Source](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) · [Try the adaptation](../../assets/examples.html#navigation)
 
 ## Observed
 
