@@ -1,0 +1,158 @@
+/* Local adaptations. Refer to the product studies for source measurements. */
+#inspect {margin-top:1rem;border-block:1px solid #b8bbb1;padding:12px 0}
+#inspect summary {font-weight:650;padding:6px 0}
+#inspect p {font-size:.9rem;max-width:75ch;margin-block:8px 16px}
+#specs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+#specs section {background:#fff;padding:14px;border-radius:6px;overflow-wrap:anywhere}
+#specs span {display:block;font:13px/1.55 ui-monospace,monospace}
+#specs strong {display:block;margin-bottom:8px}
+#specs i {display:inline-block;width:12px;height:12px;border:1px solid #0003;vertical-align:-1px;margin-right:6px}
+#liner {padding:24px}
+#liner h3 {font:771 clamp(34px,4vw,50px)/.93 var(--lu-display);
+  font-variation-settings:"wght" 771,"GRAD" 0,"XOPQ" 100,"wdth" 151,"opsz" 144;letter-spacing:-.01em}
+#liner h3 span {display:block;width:fit-content}
+#liner h3 span+span {font-size:1.6em;color:var(--lu-accent-ink);letter-spacing:-.01em}
+#liner #resume .enter {animation:label-in .32s cubic-bezier(.22,1,.36,1)}
+@keyframes label-in {
+  from {transform:translateY(12px);opacity:0;filter:blur(3px)}
+  to {transform:translateY(0);opacity:1;filter:blur(0)}
+}
+#liner #resume {padding-inline:22px;transition:background-color .2s cubic-bezier(.22,1,.36,1)}
+#liner #resume[aria-busy=true] {background:var(--lu-panel);color:var(--lu-ink)}
+#liner .hero {gap:24px}
+#apple {color:#1d1d1f;text-align:center;font:17px/25px system-ui,sans-serif;letter-spacing:-.022em}
+#apple h3 {font:600 clamp(24px,4vw,28px)/1.143 system-ui;letter-spacing:.007em}
+#apple .promise {margin:8px auto 14px;font:600 clamp(34px,5.1vw,64px)/1.094 system-ui;letter-spacing:normal;text-wrap:balance}
+#apple .prints {background:#f5f5f7;border-radius:18px;padding-block:32px}
+#apple .chosen {outline-color:#0071e3}
+#apple .row {justify-content:center}
+#apple button {border:1px solid #0071e3;border-radius:980px;color:#06c;padding:11px 21px;font:400 17px/21px system-ui}
+#apple button[aria-pressed=true] {background:#0071e3;color:white}
+#apple button:focus-visible {outline-color:#06c}
+#start,#errors {color:#0b0c0c;font:19px/25px Arial,sans-serif;border-radius:0}
+#start .stack {max-width:630px}
+#start h3,#errors h3 {font:700 48px/50px Arial,sans-serif;letter-spacing:0;margin-bottom:30px}
+#start p {margin:0 0 20px}
+#start .solid,#errors .solid {background:#0f7a52;border-radius:0;box-shadow:0 2px #003d27;font:700 24px/24px Arial,sans-serif;padding:8px 10px 7px;margin:0}
+#start .solid:hover,#errors .solid:hover {background:#09583b}
+#start .solid:focus-visible,#errors .solid:focus-visible,#summary a:focus {background:#fd0;outline:none;color:#0b0c0c;box-shadow:0 -2px #fd0,0 4px #0b0c0c;text-decoration:none}
+#errors #mail {border:2px solid;border-radius:0}
+#errors #mail[aria-invalid=true] {border-color:#ca3535}
+#errors #mail:focus {outline:3px solid #fd0;outline-offset:0;border-color:#0b0c0c}
+#summary {border:5px solid #ca3535;padding:20px;margin-bottom:50px}
+#summary:focus {outline:3px solid #fd0;outline-offset:0}
+#summary strong {display:block;font:700 24px/30px Arial,sans-serif;margin-bottom:20px}
+#summary a,#error {color:#ca3535;font-weight:700}
+#error {margin-top:8px}
+#summary a:hover {text-decoration-thickness:3px}
+@media(max-width:639px){
+  #start,#errors {font-size:16px;line-height:22px}
+  #start h3,#errors h3 {font-size:32px;line-height:35px;margin-bottom:20px}
+  #summary {padding:15px;margin-bottom:30px}
+  #summary strong {font-size:21px;line-height:25px;margin-bottom:15px}
+  #start .solid,#errors .solid {font-size:19px}
+}
+#search,#commands,#table {font:400 14px/21px system-ui;color:#1f2328}
+:is(#search,#commands,#table) h3 {font:600 24px/30px system-ui;letter-spacing:-.015em}
+:is(#search,#commands,#table) :is(button,input) {border-radius:6px;border-color:#85929e;accent-color:#0969da}
+:is(#search,#commands,#table) :focus-visible {outline-color:#0969da}
+#results li {max-width:none;padding:12px 0;color:#1f2328;border-color:#d1d9e0;font:13px/20px ui-monospace,monospace}
+#results mark {background:#fff8c5;color:inherit}
+#table :is(td,th) {padding:4px 12px;height:40px;border-color:#d1d9e0}
+#table th {background:#f6f8fa;font-weight:600}
+#table label {display:inline-block;padding:2px 0;margin-inline-start:8px}
+#table #sort {border:0;min-height:32px;padding:0}
+#table td {transition:background-color .1s}
+#table tr:hover td {background:#f6f8fa}
+#table tr:has(:checked) td {background:#ddf4ff}
+#commands {background:#f6f8fa}
+#palette {position:fixed;inset-block-start:8dvh;margin-block:0;padding:16px;border:1px solid #d1d9e0;border-radius:12px;color:#1f2328;box-shadow:0 12px 40px #1f232833}
+#palette[open] {animation:surface-in 100ms ease-out}
+@keyframes surface-in {from {opacity:0}}
+#palette::backdrop {background:#1f232865}
+#commandTitle {font:600 12px/18px system-ui;color:#59636e}
+#findCommand {font-size:16px;margin-bottom:8px}
+#palette button[data-density] {margin:0;border:none;padding:8px}
+#palette button[data-density]:is(:hover,:focus-visible) {background:#ddf4ff}
+#data {font:400 15px/1.286 Lato,Arial,sans-serif;color:#5b5b5b}
+#data h3 {font:600 25px/30px "Playfair Display",Georgia,serif;letter-spacing:0;color:#2d2e2d}
+#data small {font:900 12px/16px Lato,Arial,sans-serif;letter-spacing:.1em;color:#696969}
+#data #period {font:400 13px/16px Lato,Arial,sans-serif;padding:6px 12px;background:#fff;color:#4e4e4e;border-radius:4px;min-height:32px}
+#data #value {margin-top:4px;color:#1d3d63;font:600 clamp(32px,5vw,54px)/1.12 Lato,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#data details {border-top:1px solid #ccc;padding-top:12px;font-size:13px;line-height:1.2}
+#checkout {color:#30313d;font:400 16px/24px system-ui}
+#checkout>* {max-width:30rem;margin-inline:auto;display:block}
+#checkout fieldset {border:0;padding:0;margin-block:24px}
+#checkout legend {font:500 14px/20px system-ui;padding:0;margin-bottom:6px}
+#checkout label {padding:12px;border-radius:4px;border:1px solid #858894;transition:border-color .12s}
+#checkout label+label {margin-top:12px}
+#checkout input {accent-color:#0570de}
+#checkout label:has(:checked) {border-color:#0570de;box-shadow:inset 0 0 0 1px #0570de}
+#linear {background:#08090a;color:#d0d6e0;font:400 17px/1.6 "Inter Variable",Inter,system-ui}
+#linear>* {display:block;max-width:580px;margin-inline:auto}
+#linear small {font:400 14px/24px "Inter Variable",Inter,system-ui;letter-spacing:0;text-transform:none;color:#8a8f98}
+#linear h3 {color:#f7f8f8;font:590 32px/36px "Inter Variable",Inter,system-ui;letter-spacing:-.022em}
+#linear .proof {display:flex;justify-content:center;align-items:center;gap:4%;aspect-ratio:16/9;background:#22252a;border-radius:8px;margin-block:clamp(24px,5vw,48px)}
+.proof div {position:relative;overflow:hidden;width:29%;aspect-ratio:3/4;background:linear-gradient(145deg,#fbe6ac 55%,#a64131 55% 67%,#3f2728 67%)}
+.proof div:before {content:"";position:absolute;width:45%;aspect-ratio:1;background:#e84e27;border-radius:50%;top:14%;left:15%}
+.proof div+div:before {left:40%;top:8%;width:36%}
+#linear summary {border-color:#3d4045;transition:color .12s}
+#linear summary:hover {color:#fff}
+#controls {background:#f6f9fc;color:#2e3438;font:400 14px/20px "Nunito Sans",system-ui}
+#controls h3 {font:700 20px/24px "Nunito Sans",system-ui;letter-spacing:0}
+#controls #sample {outline:1px solid #c9d1d9;border-radius:4px;font-family:Georgia,serif;line-height:1.3}
+#controls :is(button,input) {background:white;border-radius:4px;accent-color:#076da5}
+#controls label {padding:8px 0}
+#controls #label {margin-top:0}
+#controls #reset {transition:background-color .1s}
+#controls #reset:hover {background:#e4f3ff}
+#landing {background:#000;color:#f0f0f0}
+#landing h3 {font:400 clamp(38px,6.7vw,88px)/1 Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+#landing .stack p {font:400 18px/27px Inter,system-ui;color:#a1a4a5}
+#landing #headline {border-color:#777;background:#141414}
+#landing button {padding-inline:20px;border-radius:16px;border-color:#777;transition:background-color .2s cubic-bezier(.4,0,.2,1)}
+#landing button:hover {background:#252525}
+#landing #slugPrefix {color:#a1a4a5}
+#landing #slug {color:white}
+#workspace {background:#101113;color:#f3f4f6;font:500 13px/20px system-ui}
+#workspace h3 {font-size:20px;letter-spacing:-.015em}
+#workspace .shell {background:#191a1d;border-color:#303136}
+#workspace .shellTitle,#workList li {border-color:#303136}
+#shellBar {background:#101113;color:#a1a6af}
+#workList li {grid-template-columns:6ch minmax(0,1fr);padding:6px 16px;transition:background-color .12s}
+#workList li:hover {background:#303136}
+#workList code {color:#a1a6af;font:12px/18px ui-monospace,monospace}
+#spotify {background:#000;color:#fff;padding:8px}
+#spotify .shelves {gap:8px}
+#spotify .shelves section {background:#121212;border-radius:8px;padding:16px}
+#spotify small {font:600 13px/18px system-ui;text-transform:none;letter-spacing:0;color:#b3b3b3}
+#spotify button {font:500 14px/20px system-ui;border:0}
+#spotify [aria-pressed=true] {background:#333;box-shadow:none}
+#spotify #collection {background:#1e4038;padding:24px;transition:background-color .16s}
+#spotify #collection.night {background:#37274e}
+#spotify #albumTitle {font:800 36px/38px system-ui;text-wrap:balance}
+#spotify #playHere {background:#1ed760;color:#101010;border-radius:999px}
+#spotify #playingTitle {font:700 20px/24px system-ui}
+#spotify .record {aspect-ratio:1;height:auto;max-width:200px;border-radius:4px}
+#spotify .record.night {filter:hue-rotate(215deg)}
+#notion {color:#37352f;font:400 14px/20px system-ui}
+#notion h3 {font:700 30px/36px system-ui}
+#notion .row {margin-top:24px}
+#notion label {padding:6px 8px;border-radius:4px;transition:background-color .12s}
+#notion label:has(:checked) {background:#e6f2ff;color:#15558d}
+#notion input {accent-color:#15558d}
+#notion #saveView {background:#15558d}
+#notion #saveView:disabled {background:#ebebeb;color:#555;opacity:1}
+#myTasks li {padding:6px 0;gap:4px 16px;border-color:#e8e7e4}
+#myTasks li span {color:#66635d}
+#airbnb {color:#222;font:400 15px/19px system-ui}
+#airbnb .room {background:white;padding:0;color:inherit}
+#airbnb .room h3 {font:600 15px/19px system-ui;letter-spacing:0;margin:12px 0 2px}
+#airbnb .room p {color:#686868}
+#airbnb .room svg {width:100%;height:auto;border-radius:12px}
+#airbnb #tripTotal {text-underline-offset:3px}
+#breakdown {font-size:16px;line-height:22px}
+#breakdown .row {padding:16px 0;border-color:#ddd}
+@media(prefers-reduced-motion:reduce){
+  article,article *,article *::before,article *::after {transition:none!important;animation:none!important}
+}

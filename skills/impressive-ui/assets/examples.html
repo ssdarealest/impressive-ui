@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Impressive UI · Interaction studies</title>
+<title>Impressive UI · Visual studies</title>
 <link rel="stylesheet" href="liner-ui.css">
 <style>
 * {box-sizing:border-box}
@@ -36,36 +36,22 @@ footer p {max-width:48ch;font-size:1.06rem}
 a {color:inherit;text-underline-offset:4px}
 footer a {font-weight:600}
 #liner {background:var(--lu-surface);color:var(--lu-ink)}
-#liner h3 {font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.065em}
-#liner h3 span {color:var(--lu-accent-ink)}
 #liner .row {position:relative}
 #liner .hero {display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:16px}
 #liner svg {width:100%;color:var(--lu-accent-ink)}
 #liner .last {border-top:1px solid var(--lu-stroke);padding-top:16px;color:var(--lu-secondary)}
 #theme {border-color:var(--lu-stroke-strong)}
-#apple {background:#e2eaf5}
 .prints {display:flex;align-items:flex-end;justify-content:center;gap:7%;padding:12px}
 .prints div {width:min(32%,150px);aspect-ratio:210/297;border:6px solid white;background:radial-gradient(circle at 65% 30%,#fdf6bf 0 12%,transparent 12.5%),linear-gradient(150deg,#fc8c61 58%,#943e25 58% 71%,#342427 71%);box-shadow:0 5px 14px #2930402e}
 .prints div+div {width:min(45.25%,212.14px)}
 .prints div.chosen {outline:2px solid #263862;outline-offset:5px}
-#start {border-left:8px solid #36705b}
 #errors form {max-width:30rem}
 #mail,#query,#label {display:block;width:100%}
-#summary {border-left:5px solid;padding:10px 14px;background:#fff2ed}
-#summary,#error {color:#9d2c16}
-#search {background:#e6e9e5}
 #results {padding:0; list-style:none}
 #results li,td,th {border-bottom:1px solid #c2c6c0;padding:10px 0}
 table {width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th:last-child,td:last-child {text-align:right}
-#data {background:#172e48;color:#f2f5fc}
-#value {font:normal clamp(2.5rem,6vw,5rem)/1.1 Georgia,serif;color:#c1e3ff}
-#data select {background:#172e48;border-color:#9bb5ce}
 fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
-#linear {background:#f4e6d7}
-#linear h3 {font-family:Georgia,serif;font-weight:normal;font-size:clamp(1.9rem,5vw,3.5rem)}
-#linear summary {padding:10px 0;border-top:1px solid}
-#controls {background:#eee9fa}
 #sample {background:white;border-radius:10px; padding:32px;font-weight:700;font-size:1.5rem;overflow-wrap:anywhere}
 #sample.compact {padding:12px;font-size:1rem}
 @media(max-width:600px){
@@ -74,15 +60,10 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   nav select,footer p {width:100%}
   header small {font-size:.68rem}
 }
-#landing {background:#172d25;color:#fffdf2;display:grid;gap:clamp(20px,5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
-#landing h3 {font:normal clamp(2.5rem,5vw,4rem)/1.02 Georgia,serif;letter-spacing:-.045em}
-#landing em,#slug {color:#ccfa9d}
+#landing {display:grid;gap:clamp(20px,5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
 #landing .stack {min-width:0;margin:0}
 #landing #headline,#launch,#findCommand {width:100%}
-#landing #headline {border-color:#99b4a2;background:#223c31}
-#landing button {border-color:#99b4a2}
 #landing output {display:block;font:1.12rem/1.5 monospace;min-height:3em}
-#commands {background:#e6edf7}
 #launch {background:white;max-width:24rem;text-align:left}
 #palette {width:min(28rem,92vw);max-height:86dvh;overflow:auto;overflow-wrap:anywhere;border:0;border-radius:14px;padding:22px;color:#18253c}
 #palette::backdrop {background:rgb(8 16 34 / 55%)}
@@ -109,9 +90,8 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 #table #discardSort:disabled {opacity:.7;cursor:default}
 .studyLinks {display:flex;flex-wrap:wrap;gap:12px 20px}
 .studyLinks a {padding-block:6px}
-#workspace {background:#20212a;color:#f5f5fc}
 #workspace button {border-color:#a4a5b5}
-#workspace .shell {background:#2e303b;border:1px solid #5d606e;border-radius:10px;overflow:hidden}
+#workspace .shell {border:1px solid #5d606e;border-radius:10px;overflow:hidden}
 #workspace .shell>div {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px}
 #shellBar {background:#262730;color:#c7ccde}
 #workspace .shellTitle {border-bottom:1px solid #5d606e}
@@ -120,19 +100,15 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 #workList li {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:14px;border-bottom:1px solid #494b58;padding:12px 16px;max-width:none}
 #workList li:last-child {border:0}
 #workList code {color:#c6cafa;font-size:.82rem}
-#spotify {background:#131916;color:#f2f6f4}
 #spotify button {border-color:#828f87;min-width:0;text-align:left}
-#spotify [aria-pressed="true"] {background:#39463a;box-shadow:inset 4px 0 #b6efb1}
 #spotify .shelves {display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px}
-#spotify .shelves section {padding:18px;border-radius:10px;background:#242c28;min-width:0}
+#spotify .shelves section {padding:18px;border-radius:10px;min-width:0}
 .shelves section>* {display:block}
 .shelves section>*+* {margin-top:14px}
-#spotify #collection {background:#273a37}
-#spotify #playHere {background:#cbf9cd;color:#15231a;font-weight:650;border:none}
+#spotify #playHere {font-weight:650;border:none}
 #spotify #playHere:focus-visible {outline-color:#fff}
-#spotify #playingTitle {font:normal 1.6rem Georgia,serif}
 .record {height:108px;background:repeating-radial-gradient(circle at center,#dadaaf 0 3px,#b25732 4px 22px,#1c1f21 23px 26px,#414843 27px 28px,#1c1f21 29px 53px,#cf9768 54px 160px)}
-#notion {background:#fffefa}
+#notion {background:#fff}
 #notion .row {justify-content:flex-start}
 #notion #teamCount {margin-inline-start:auto}
 #notion #myTasks {margin:0;padding:0;list-style:none}
@@ -140,8 +116,7 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 #myTasks li span {color:#535750}
 #saveView:disabled {opacity:.75;cursor:default}
 #airbnb {background:#fff;color:#272328;display:grid;gap:clamp(18px,5vw,50px);grid-template-columns:1fr 1fr;align-items:center}
-#airbnb .room {background:#f7e4d3;color:#903d35;border-radius:12px;padding:20px;align-self:stretch;display:grid;align-content:center;min-width:0}
-#airbnb .room h3 {font:normal clamp(2.2rem,5vw,4rem)/1.05 Georgia,serif;letter-spacing:-.05em}
+#airbnb .room {border-radius:12px;padding:20px;align-self:stretch;display:grid;align-content:center;min-width:0}
 #airbnb .room small {padding-bottom:18px}
 #airbnb .stack {min-width:0;margin:0}
 #tripTotal {font-weight:650;text-decoration:underline;text-underline-offset:4px;min-height:44px}
@@ -158,10 +133,11 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   #notion #teamCount {margin-inline-start:0}
 }
 </style>
+<link rel="stylesheet" href="visual-studies.css">
 </head>
 <body>
 <main>
-<header><h1>Impressive UI</h1><small>Interaction studies</small></header>
+<header><h1>Impressive UI</h1><small>Visual studies</small></header>
 <nav aria-label="Studies">
   <h2 id="title" aria-live="polite"></h2>
   <select id="picker" aria-label="Choose an example">
@@ -189,9 +165,9 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   <div class="row"><small>Field recordings / 04</small><button id="theme">Light theme</button></div>
   <div class="hero">
     <div class="stack">
-      <h3>After<br><span>the rain</span></h3>
+      <h3><span data-inspect="First line">After</span><span data-inspect="Accent line">the rain</span></h3>
       <p>Saigon, 5 AM · 12 min left</p>
-      <button id="resume" class="lu-primary" aria-busy="false">▶ &nbsp; Resume</button>
+      <button id="resume" class="lu-primary" aria-busy="false" data-inspect="Playback"><span data-inspect="Button label">▶ &nbsp; Resume</span></button>
       <p role="status" id="playState">Paused</p>
     </div>
     <svg aria-hidden="true" viewBox="0 0 380 260" fill="none" stroke="currentColor" stroke-width="1.6" id="rings"></svg>
@@ -200,62 +176,63 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   <div class="row last"><span>Up next &nbsp; / &nbsp; First ferry</span><span>08:30</span></div>
 </article>
 <article id="apple" hidden>
-  <h3>Sunset print</h3>
+  <h3 data-inspect="Name">Sunset print</h3>
+  <p class="promise" data-inspect="Promise">One sky. Two sizes.</p>
   <div class="prints" aria-hidden="true"><div id="a4" class="chosen"></div><div id="a3"></div></div>
-  <div class="row"><button id="small" aria-pressed="true">A4 · 210 × 297 mm</button><button id="large" aria-pressed="false">A3 · 297 × 420 mm</button></div>
+  <div class="row"><button id="small" aria-pressed="true" data-inspect="Variant">A4 · 210 × 297 mm</button><button id="large" aria-pressed="false">A3 · 297 × 420 mm</button></div>
   <p id="order" role="status">A4 selected · $18</p>
 </article>
 <article id="start" hidden>
   <small>Open studio / Membership</small>
   <div id="intro" class="stack">
-    <h3>Apply for studio access</h3>
-    <p>For students who have completed the workshop induction. Allow about five minutes for this sample application.</p>
+    <h3 data-inspect="Title">Apply for studio access</h3>
+    <p data-inspect="Body">For students who have completed the workshop induction. Allow about five minutes for this sample application.</p>
     <p>Your student ID speeds up lookup. You can continue without it.</p>
-    <button class="solid" id="begin">Start application →</button>
+    <button class="solid" id="begin" data-inspect="Action">Start application →</button>
   </div>
   <div id="step" hidden class="stack">
     <h3 tabindex="-1">Which studio?</h3>
     <label><input type="radio" name="studio" checked> Printmaking</label>
     <label><input type="radio" name="studio"> Ceramics</label>
-    <button id="back">Back to requirements</button>
+    <button id="back" data-inspect="Back">Back to requirements</button>
   </div>
 </article>
 <article id="errors" hidden>
-  <h3>Account email</h3>
-  <div id="summary" tabindex="-1" hidden><strong>Check the email address</strong><br><a href="#mail">Enter a valid email address.</a></div>
+  <h3 data-inspect="Title">Account email</h3>
+  <div id="summary" tabindex="-1" hidden data-inspect="Summary"><strong>Check the email address</strong><a href="#mail">Enter a valid email address.</a></div>
   <form novalidate>
     <label for="mail">Email address</label>
-    <input id="mail" type="email" required autocomplete="off">
+    <input id="mail" type="email" required autocomplete="off" data-inspect="Input">
     <p id="error" hidden>Enter a valid email address.</p>
-    <div class="row" style="margin-top:18px"><button class="solid" id="save">Save example</button><span role="status" id="saved"></span></div>
+    <div class="row" style="margin-top:18px"><button class="solid" id="save" data-inspect="Action">Save example</button><span role="status" id="saved"></span></div>
   </form>
 </article>
 <article id="search" hidden>
-  <h3>Photo archive</h3>
+  <h3 data-inspect="Title">Photo archive</h3>
   <label for="query">Search by title</label>
-  <input id="query" type="search" placeholder="Try “Pier”">
+  <input id="query" type="search" placeholder="Try “Pier”" data-inspect="Search field">
   <div class="row"><label><input id="year" type="checkbox"> 2025 only</label><button id="clear">Clear year</button></div>
-  <ul id="results" aria-live="polite"></ul>
+  <ul id="results" aria-live="polite" data-inspect="Result list"></ul>
 </article>
 <article id="table" hidden>
-  <h3>Print queue</h3>
+  <h3 data-inspect="Title">Print queue</h3>
   <p>Sort by deadline, mark Coast done, then discard the sort.</p>
-  <table><thead><tr><th scope="col">Proof</th><th scope="col" aria-sort="none"><button id="sort">Due date ↕</button></th></tr></thead>
-    <tbody><tr><td>Coast<label><input type="checkbox" id="markDone"> Done</label></td><td>14 Jun</td></tr><tr><td>Orchid</td><td>08 Jun</td></tr><tr><td>High tide</td><td>21 Jun</td></tr></tbody>
+  <table><thead><tr><th scope="col">Proof</th><th scope="col" aria-sort="none"><button id="sort" data-inspect="Header">Due date ↕</button></th></tr></thead>
+    <tbody><tr><td data-inspect="Record">Coast<label><input type="checkbox" id="markDone"> Done</label></td><td>14 Jun</td></tr><tr><td>Orchid</td><td>08 Jun</td></tr><tr><td>High tide</td><td>21 Jun</td></tr></tbody>
   </table>
   <div class="row"><span id="viewNotice" role="status">Original order</span><button id="discardSort" disabled>Discard sort</button></div>
 </article>
 <article id="data" hidden>
-  <div class="row"><small>Support / First response</small><select id="period" aria-label="Month"><option>June</option><option>May</option></select></div>
-  <h3>Median wait</h3>
-  <p id="value" role="status">18 minutes</p>
+  <div class="row"><small>Support / First response</small><select id="period" aria-label="Month" data-inspect="Period"><option>June</option><option>May</option></select></div>
+  <h3 data-inspect="Title">Median wait</h3>
+  <p id="value" role="status" data-inspect="Statistic">18 minutes</p>
   <p id="comparison">4 minutes faster than May</p>
   <details><summary>How we measure this</summary><p>Time from opening a ticket to the first human reply, including nights. Sample support log for May and June.</p></details>
 </article>
 <article id="checkout" hidden>
-  <h3>Two festival passes</h3>
-  <fieldset><legend>Payment method</legend>
-    <label><input type="radio" name="pay" checked> Online</label>
+  <h3 data-inspect="Title">Two festival passes</h3>
+  <fieldset><legend data-inspect="Field label">Payment method</legend>
+    <label data-inspect="Method"><input type="radio" name="pay" checked> Online</label>
     <label><input type="radio" name="pay" id="pickup"> On arrival</label>
   </fieldset>
   <p id="method" role="status">Continue to the payment provider to complete your order.</p>
@@ -263,40 +240,41 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 </article>
 <article id="linear" hidden>
   <small>Release 2.4 / 18 June</small>
-  <h3>Compare proofs side by side</h3>
-  <p>Choose two revisions in History and select Compare. Both pages now zoom together so you can spot small type changes.</p>
-  <details><summary>Two smaller fixes</summary>
+  <h3 data-inspect="Title">Compare proofs side by side</h3>
+  <div class="proof" role="img" aria-label="Two sunset prints with different sun positions" data-inspect="Image"><div></div><div></div></div>
+  <p data-inspect="Body">Choose two revisions in History and select Compare. Both pages now zoom together so you can spot small type changes.</p>
+  <details><summary data-inspect="Disclosure">Two smaller fixes</summary>
     <ul id="fixes"><li>Export keeps custom page names.</li><li>Print margins now accept decimal values.</li></ul>
   </details>
 </article>
 <article id="controls" hidden>
-  <h3>Collection preview</h3>
-  <div id="sample">New collection</div>
+  <h3 data-inspect="Heading">Collection preview</h3>
+  <div id="sample" data-inspect="Preview">New collection</div>
   <label for="label">Collection name</label>
-  <input id="label" value="New collection">
+  <input id="label" value="New collection" data-inspect="Editor">
   <div class="row"><label><input type="checkbox" id="compact"> Compact</label><button id="reset">Reset preview</button></div>
 </article>
 <article id="landing" hidden>
   <div class="stack">
     <small>Publishing API / Slug builder</small>
-    <h3>Turn a headline into a <em>clean URL.</em></h3>
-    <p>Try a title in any language. Spaces and punctuation become dashes.</p>
+    <h3 data-inspect="Display">Title to URL.</h3>
+    <p data-inspect="Introduction">Type a headline in any language. Spaces and punctuation become dashes.</p>
   </div>
   <div class="stack">
     <label for="headline">Article title</label>
     <input id="headline" value="New   studio hours!" maxlength="160">
     <output for="headline"><span id="slugPrefix">/posts/</span><span id="slug">new-studio-hours</span></output>
-    <button id="resetTitle">Restore example</button>
+    <button id="resetTitle" data-inspect="Action">Restore example</button>
   </div>
 </article>
 <article id="commands" hidden>
-  <div class="row"><h3>Proofs</h3><span id="currentDensity" role="status">Comfortable</span></div>
-  <button id="launch" aria-haspopup="dialog">Find a command…</button>
+  <div class="row"><h3 data-inspect="Heading">Proofs</h3><span id="currentDensity" role="status">Comfortable</span></div>
+  <button id="launch" aria-haspopup="dialog" data-inspect="Launcher">Find a command…</button>
   <ul id="proofs"><li>01 &nbsp; Coast</li><li>02 &nbsp; Orchid</li><li>03 &nbsp; High tide</li></ul>
-  <dialog id="palette" aria-labelledby="commandTitle">
+  <dialog id="palette" aria-labelledby="commandTitle" data-inspect="Dialog">
     <div class="row"><strong id="commandTitle">Proofs / Commands</strong><button id="dismiss">Close</button></div>
     <label for="findCommand">Filter actions</label>
-    <input type="text" id="findCommand" autofocus autocomplete="off">
+    <input type="text" id="findCommand" autofocus autocomplete="off" data-inspect="Filter">
     <button data-density="Compact">Use compact rows</button>
     <button data-density="Comfortable">Use comfortable rows</button>
     <p role="status" id="emptyCommands" hidden>No matches. Try “rows”.</p>
@@ -305,7 +283,7 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 <article id="navigation" hidden>
   <nav id="guideNav" aria-label="Field guides">
     <div class="row"><small>Field guides</small>
-      <button id="browse" aria-expanded="false" aria-controls="destinations">Browse guides</button>
+      <button id="browse" aria-expanded="false" aria-controls="destinations" data-inspect="Trigger">Browse guides</button>
     </div>
     <ul id="destinations" hidden>
       <li><a href="#liner">Media library</a></li>
@@ -313,16 +291,16 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
       <li><a href="#search">Photo search</a></li>
     </ul>
   </nav>
-  <h3>Find your next pattern.</h3>
+  <h3 data-inspect="Title">Find your next pattern.</h3>
   <p>Open the list to jump to another study, or press Escape to stay here.</p>
 </article>
 <article id="workspace" hidden>
   <div class="row"><h3>One workspace, two hosts</h3><button id="toggleBar" aria-pressed="true" aria-controls="shellBar">Desktop controls</button></div>
   <div class="shell">
     <div id="shellBar"><span aria-hidden="true">← &nbsp; → &nbsp; /</span><span>Studio · Desktop</span></div>
-    <div class="shellTitle"><strong>Production</strong><small>3 open issues</small></div>
+    <div class="shellTitle" data-inspect="View header"><strong>Production</strong><small>3 open issues</small></div>
     <ul id="workList">
-      <li><code>PR-41</code>Check the final print margins</li>
+      <li data-inspect="Issue"><code data-inspect="ID">PR-41</code>Check the final print margins</li>
       <li><code>PR-42</code>Replace missing typefaces</li>
       <li><code>PR-43</code>Approve the cover</li>
     </ul>
@@ -334,27 +312,27 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
       <button id="firstAlbum" aria-pressed="true">Morning tape</button>
       <button id="otherAlbum" aria-pressed="false">Night signals</button>
     </section>
-    <section id="collection">
+    <section id="collection" data-inspect="Collection">
       <small>Browsing</small>
-      <h3 id="albumTitle">Morning tape</h3>
-      <button id="playHere">Play First ferry</button>
+      <h3 id="albumTitle" data-inspect="Album">Morning tape</h3>
+      <button id="playHere" data-inspect="Action">Play First ferry</button>
     </section>
     <section>
       <small>Now playing</small>
       <div class="record" aria-hidden="true"></div>
-      <strong id="playingTitle" role="status">First ferry</strong>
+      <strong id="playingTitle" role="status" data-inspect="Track">First ferry</strong>
     </section>
   </div>
 </article>
 <article id="notion" hidden>
-  <h3>Shared production queue</h3>
+  <h3 data-inspect="Title">Shared production queue</h3>
   <div class="row">
-    <label><input id="mineOnly" type="checkbox"> Assigned to me</label>
+    <label data-inspect="Filter"><input id="mineOnly" type="checkbox"> Assigned to me</label>
     <button id="saveView" class="solid" disabled>Save for everyone</button>
   </div>
   <div class="row" role="status"><strong id="myCount">My screen · 3 rows</strong><span id="teamCount">Teammate’s screen · 3 rows</span></div>
   <ul id="myTasks">
-    <li>Review cover <span>Alex (me)</span></li>
+    <li data-inspect="Record">Review cover <span>Alex (me)</span></li>
     <li id="theirTask">Check margins <span>Jo</span></li>
     <li>Sign off proof <span>Alex (me)</span></li>
   </ul>
@@ -363,14 +341,27 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 <article id="airbnb" hidden>
   <div class="room">
     <small>Stay estimate / USD</small>
-    <h3>Courtyard room</h3>
+    <svg viewBox="0 0 400 380" role="img" aria-label="Illustration of an arched doorway onto a sunlit courtyard">
+      <path fill="#f4c999" d="M0 0h400v380H0z"/>
+      <path fill="#dca779" d="M0 0h400L0 290z"/>
+      <path fill="#884732" d="M70 316V162a130 130 0 0 1 260 0v154z"/>
+      <path fill="#9ac3c9" d="M92 316V162a119 119 0 0 1 238 0v154z"/>
+      <path fill="#f5e0c4" d="M92 149h238v167H92z"/>
+      <path fill="#815844" d="M199 316v-85a37 37 0 0 1 74 0v85z"/>
+      <path fill="#dbab84" d="M92 277h238v39H92z"/>
+      <path fill="#c88454" d="M0 316h400v64H0z"/>
+      <path fill="#93553c" d="M0 316h324L230 380H0z"/>
+      <path fill="#4d6546" d="M136 259q-61-126 4-158 51 64-4 158m0-36q60-84 61-42-6 39-61 42"/>
+      <path fill="#b45c37" d="M111 247h54l-9 42h-36z"/>
+    </svg>
+    <h3 data-inspect="Name">Courtyard room</h3>
     <p>$28 per night</p>
   </div>
   <div class="stack">
     <label for="stayLength">Length of stay</label>
-    <select id="stayLength"><option value="3">3 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select>
+    <select id="stayLength" data-inspect="Duration"><option value="3">3 nights</option><option value="5" selected>5 nights</option><option value="7">7 nights</option></select>
     <details>
-      <summary id="tripTotal">$160 total before taxes</summary>
+      <summary id="tripTotal" data-inspect="Price">$160 total before taxes</summary>
       <div id="breakdown">
         <div class="row"><span id="nightCount">$28 × 5 nights</span><span id="nightAmount">$140</span></div>
         <div class="row"><span>Example service fee</span><span>$20</span></div>
@@ -379,6 +370,11 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
     <p id="tripChange" role="status">5 nights · fixed $20 fee included</p>
   </div>
 </article>
+<details id="inspect">
+  <summary>Inspect design</summary>
+  <p>Live CSS from this local sketch. The font shown is the first family requested. Colors show individual layers before blending. Open the study for the original source and measurements.</p>
+  <div id="specs"></div>
+</details>
 <footer>
   <p id="note"></p>
   <div class="studyLinks"><a id="study">Read the study</a><a id="source" target="_blank" rel="noopener noreferrer">Original source</a></div>
@@ -446,11 +442,18 @@ get('theme').onclick = () => {
 };
 let playing = false;
 const resume = get('resume');
+function playLabel(text) {
+  const label = document.createElement('span');
+  label.dataset.inspect = 'Button label';
+  label.textContent = text;
+  label.className = 'enter';
+  resume.replaceChildren(label);
+}
 resume.onclick = () => {
   if (resume.getAttribute('aria-busy') === 'true') return;
   if (playing) {
     playing = false;
-    resume.textContent = '▶  Resume';
+    playLabel('▶  Resume');
     get('playState').textContent = 'Paused';
     return;
   }
@@ -458,13 +461,13 @@ resume.onclick = () => {
   get('failStart').checked = false;
   resume.setAttribute('aria-busy', 'true');
   resume.setAttribute('aria-disabled', 'true');
-  resume.textContent = 'Starting…';
+  playLabel('Starting…');
   get('playState').textContent = 'Connecting';
   setTimeout(() => {
     playing = !fail;
     resume.setAttribute('aria-busy', 'false');
     resume.removeAttribute('aria-disabled');
-    resume.textContent = fail ? '▶  Retry' : 'Ⅱ  Pause';
+    playLabel(fail ? '▶  Retry' : 'Ⅱ  Pause');
     get('playState').textContent = fail ? 'Start failed. Try again.' : 'Playing';
   }, 700);
 };
@@ -515,7 +518,15 @@ function search() {
   if (!matches.length) matches.push('No matches. Try a broader search.');
   get('results').replaceChildren(...matches.map(title => {
     const li = document.createElement('li');
-    li.textContent = title;
+    const query = get('query').value.trim().toLowerCase();
+    const start = title.toLowerCase().indexOf(query);
+    if (!query || start < 0 || !titles.includes(title)) {
+      li.textContent = title;
+    } else {
+      const mark = document.createElement('mark');
+      mark.textContent = title.slice(start, start + query.length);
+      li.append(title.slice(0, start), mark, title.slice(start + query.length));
+    }
     return li;
   }));
 }
@@ -629,12 +640,16 @@ for (const id of ['firstAlbum', 'otherAlbum']) {
     const night = id === 'otherAlbum';
     get('firstAlbum').setAttribute('aria-pressed', String(!night));
     get('otherAlbum').setAttribute('aria-pressed', String(night));
+    get('collection').classList.toggle('night', night);
     browsedTrack = night ? 'Dusk' : 'First ferry';
     get('albumTitle').textContent = get(id).textContent;
     get('playHere').textContent = 'Play ' + browsedTrack;
   };
 }
-get('playHere').onclick = () => { get('playingTitle').textContent = browsedTrack; };
+get('playHere').onclick = () => {
+  get('playingTitle').textContent = browsedTrack;
+  document.querySelector('#spotify .record').classList.toggle('night', browsedTrack === 'Dusk');
+};
 
 let sharedFilter = false;
 function renderView() {
@@ -661,6 +676,63 @@ get('stayLength').onchange = () => {
   get('tripTotal').textContent = '$' + (subtotal + 20) + ' total before taxes';
   get('tripChange').textContent = nights + ' nights · fixed $20 fee included';
 };
+// Report only local styles and geometry. Do not collect field values.
+const inspect = get('inspect');
+function colorLabel(value) {
+  const channels = value.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+  return channels ? '#' + channels.slice(1).map(c => Number(c).toString(16).padStart(2,'0')).join('').toUpperCase() : value;
+}
+function inspectExample() {
+  if (!inspect.open) return;
+  const article = document.querySelector('article:not([hidden])');
+  const fragment = document.createDocumentFragment();
+  for (const node of [article, ...article.querySelectorAll('[data-inspect]')]) {
+    const box = node.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    const style = getComputedStyle(node);
+    const item = document.createElement('section');
+    item.dataset.part = node.dataset.inspect || 'Canvas';
+    const head = document.createElement('strong');
+    head.textContent = item.dataset.part;
+    item.append(head);
+    function line(value, color) {
+      const span = document.createElement('span');
+      span.textContent = value;
+      if (color) {
+        const dot = document.createElement('i');
+        dot.style.backgroundColor = color;
+        span.prepend(dot);
+      }
+      item.append(span);
+    }
+    line(style.fontFamily.split(',')[0].replaceAll('"','') + ' · ' + style.fontWeight);
+    line(style.fontSize + ' / ' + style.lineHeight + ' · ' + style.letterSpacing + ' tracking');
+    line('Ink ' + colorLabel(style.color), style.color);
+    const bg = style.backgroundColor;
+    if (bg !== 'rgba(0, 0, 0, 0)') line('Fill ' + colorLabel(bg), bg);
+    line(Math.round(box.width) + ' × ' + Math.round(box.height) + 'px · radius ' + style.borderRadius);
+    line('Padding ' + style.padding);
+    if (style.gap !== 'normal') line('Gap ' + style.gap);
+    if (style.marginTop !== '0px') line('Top margin ' + style.marginTop);
+    if (style.borderTopWidth !== '0px' && style.borderTopColor !== 'rgba(0, 0, 0, 0)') line('Border ' + style.borderTopWidth + ' ' + colorLabel(style.borderTopColor), style.borderTopColor);
+    line(style.transitionDuration === '0s' ? 'No transition' : style.transition);
+    if (style.animationName !== 'none') {
+      line(style.animationName + ' ' + style.animationDuration + ' ' + style.animationTimingFunction);
+    }
+    fragment.append(item);
+  }
+  get('specs').replaceChildren(fragment);
+}
+inspect.addEventListener('toggle', inspectExample);
+window.addEventListener('resize', inspectExample);
+const watch = new MutationObserver(inspectExample);
+document.querySelectorAll('article').forEach(el => {
+  watch.observe(el, {attributes:true, subtree:true, childList:true});
+  el.addEventListener('transitionend', inspectExample);
+  el.addEventListener('change', inspectExample);
+  el.addEventListener('focusin', inspectExample);
+  el.addEventListener('focusout', inspectExample);
+});
 </script>
 </body>
 </html>

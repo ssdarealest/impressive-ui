@@ -85,8 +85,14 @@ with sync_playwright() as pw:
 
         options = page.locator('#picker option').evaluate_all('els=>els.map(e=>e.value)')
         assert len(options) >= 17
+        page.click('#inspect summary')
         for key in options:
             open_case(key)
+            expect(page.locator('#specs')).to_contain_text('px')
+            expect(page.locator('#specs')).to_contain_text('#')
+            assert page.locator('#specs [data-part]').count() >= 2, key
+            assert page.evaluate('document.getAnimations().length === 0'), key
+        page.click('#inspect summary')
         page.click('#next')
         expect(page.locator('#picker')).to_have_value('liner')
         page.click('#prev')
@@ -109,9 +115,12 @@ with sync_playwright() as pw:
         expect(page.locator('#teamCount')).to_contain_text('2')
         open_case('spotify')
         page.click('#otherAlbum')
+        expect(page.locator('#collection')).to_have_class('night')
+        expect(page.locator('#spotify .record')).to_have_class('record')
         expect(page.locator('#albumTitle')).to_have_text('Night signals')
         expect(page.locator('#playingTitle')).to_have_text('First ferry')
         page.click('#playHere')
+        expect(page.locator('#spotify .record')).to_have_class('record night')
         expect(page.locator('#playingTitle')).to_have_text('Dusk')
         open_case('workspace')
         page.click('#toggleBar')
@@ -160,6 +169,7 @@ with sync_playwright() as pw:
         start_width = play.bounding_box()['width']
         play.press('Enter')
         expect(play).to_have_attribute('aria-busy','true')
+        expect(play.locator('span')).to_have_css('animation-name', 'none')
         play.press('Enter')
         expect(play).to_contain_text('Retry')
         expect(page.locator('#playState')).to_contain_text('failed')
@@ -168,7 +178,12 @@ with sync_playwright() as pw:
         assert play.bounding_box()['width'] == start_width
         play.press('Enter')
         expect(play).to_contain_text('Resume')
+        page.click('#inspect summary')
+        accent = page.locator('#specs [data-part="Accent line"]')
+        expect(accent).to_contain_text('#DCF4CA')
         page.click('#theme')
+        expect(accent).to_contain_text('#335F1A')
+        page.click('#inspect summary')
         expect(page.locator('#liner')).to_have_attribute('data-lu-theme','light')
         open_case('apple')
         page.click('#large')
@@ -186,6 +201,7 @@ with sync_playwright() as pw:
         expect(page.locator('#saved')).to_contain_text('Saved')
         open_case('search')
         page.fill('#query','pier')
+        expect(page.locator('#results mark')).to_have_text('Pier')
         page.check('#year')
         expect(page.locator('#results')).to_contain_text('No matches')
         page.click('#clear')
@@ -205,6 +221,13 @@ with sync_playwright() as pw:
         page.check('#pickup')
         expect(page.locator('#method')).to_contain_text('desk')
         open_case('linear')
+        if width == 1440:
+            frame = page.locator('#linear .proof').bounding_box()
+            title = page.locator('#linear h3').bounding_box()
+            prose = page.locator('#linear p').bounding_box()
+            assert frame['width'] == 580 and frame['x'] == title['x'] == prose['x']
+            assert frame['y'] - title['y'] - title['height'] == 48
+            assert prose['y'] - frame['y'] - frame['height'] == 48
         page.locator('#linear summary').click()
         expect(page.locator('#fixes')).to_be_visible()
         open_case('controls')
@@ -218,4 +241,13 @@ with sync_playwright() as pw:
         assert not errors, errors
         print(f'{width}px · {len(options)} examples OK')
         page.close()
+    motion = browser.new_page(reduced_motion='no-preference', offline=True)
+    motion.goto(examples.as_uri() + '#liner')
+    motion.click('#inspect summary')
+    motion.click('#resume')
+    expect(motion.locator('#resume span')).to_have_css('animation-name', 'label-in')
+    expect(motion.locator('#specs [data-part="Button label"]')).to_contain_text('0.32s')
+    expect(motion.locator('#resume')).to_contain_text('Pause')
+    motion.close()
+    print('Motion and live measurements OK')
     browser.close()

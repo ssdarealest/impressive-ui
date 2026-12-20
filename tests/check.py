@@ -32,6 +32,12 @@ for key, path, url in routes:
     assert f'../../assets/examples.html#{key})' in content, file
     assert path in body and path in readme, file
     assert url.startswith('https://') and f']({url})' in content, file
+    if file in cases:
+        visual = content.split('## Interaction', 1)[0]
+        for term in ('Typography', 'Color', 'Spacing', 'Layout', 'Component', 'Motion'):
+            assert term in visual, (file, term)
+        assert re.search(r'#[a-fA-F0-9]{6}', visual) and 'px' in visual, file
+        assert file.name in (refs / 'overall/visual-design.md').read_text(encoding='utf8'), file
 for file in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)', file.read_text(encoding='utf8')):
         if link.startswith(('https://', '#')):

@@ -1,11 +1,11 @@
 ---
 name: impressive-ui
-description: Use when building, redesigning, polishing or auditing frontend UI, translating a screenshot into code, or choosing design precedents for dashboards, landing pages, media libraries, forms, commerce, search, navigation, responsive layouts and interaction states. Use for Impressive UI, Liner UI or specific product case studies.
+description: Use when building, redesigning, polishing or auditing frontend UI, translating a screenshot into code, studying product typography, palettes, spacing, composition, components and animation, or choosing design precedents for dashboards, landing pages, media libraries, forms, commerce, search, navigation, responsive layouts and interaction states. Use for Impressive UI, Liner UI or specific product case studies.
 ---
 
 # Impressive UI
 
-Start with the user's decision. Find the screen, inspect the actual data and follow the action through its next state. A screenshot of a queue can tell you its spacing. It cannot tell you whether dragging a row updates a shared record.
+For visual work, identify the specific screen and compare its typography, color roles, spacing, layout, component states and motion with the brief. Open the [visual study guide](references/overall/visual-design.md) or jump directly to a product below. Read the visual table before the interaction notes. Keep the action and its next state intact while you change presentation.
 
 ## Work in the requested mode
 
@@ -16,7 +16,7 @@ Start with the user's decision. Find the screen, inspect the actual data and fol
 
 ## 1. Overall guidance
 
-For a narrow fix, go directly to the applicable guide. For an open brief, choose the closest decision in [the comparison guide](references/overall/comparisons.md), then read one product study. Add another when the two designs make different choices that affect the task.
+For a narrow fix, go directly to the applicable guide. For an open visual brief, pick the strongest visual relationship below. For a workflow question, choose the closest decision in [the comparison guide](references/overall/comparisons.md), then read one product study. Add another when the two designs make different choices that affect the task.
 
 - [Visual direction](references/overall/direction.md) covers composition and translating a screenshot to project tokens.
 - [Design process](references/overall/design.md) covers hierarchy, type, color, images, motion and states.
@@ -29,29 +29,31 @@ For a narrow fix, go directly to the applicable guide. For an open brief, choose
 
 | Design decision | Study |
 |---|---|
-| Why does the icon stay steady while a track starts? | [Liner Desktop](references/products/liner-desktop.md) |
-| Which title changes when I browse another playlist? | [Spotify Desktop](references/products/spotify-desktop.md) |
-| What moves when the browser replaces desktop navigation? | [Linear workspace](references/products/linear-workspace.md) |
-| How much space should a bug fix get? | [Linear changelog](references/products/linear-changelog.md) |
-| Does moving a row edit a view or a record? | [GitHub Projects](references/products/github-projects.md) |
-| Who sees the new filter? | [Notion database views](references/products/notion-database-views.md) |
-| Which project will a shortcut act on? | [GitHub Command Palette](references/products/github-command-palette.md) |
-| Why did a file match if the text is missing? | [GitHub Code Search](references/products/github-code-search.md) |
-| What stays at the same scale when a variant changes? | [Apple MacBook Air](references/products/apple-macbook-air.md) |
-| When is the cheaper night the more expensive trip? | [Airbnb pricing](references/products/airbnb-price-display.md) |
-| Where did the wallet option go? | [Stripe Payment Element](references/products/stripe-payment-element.md) |
-| Which date belongs beside a chart? | [Our World in Data](references/products/our-world-in-data.md) |
-| Can someone decide to leave before starting? | [GOV.UK registration](references/products/govuk-register-to-vote.md) |
-| Which part of a date gets focus after an error? | [GOV.UK error summary](references/products/govuk-error-summary.md) |
-| What can visitors learn before they sign up? | [Resend](references/products/resend.md) |
-| Which inputs would create impossible component states? | [Storybook Controls](references/products/storybook-controls.md) |
+| How do two oversized lines fit above a steady play control? | [Liner Desktop](references/products/liner-desktop.md) |
+| How does artwork set the hierarchy across three dark panes? | [Spotify Desktop](references/products/spotify-desktop.md) |
+| Which edges keep a dense workspace aligned? | [Linear workspace](references/products/linear-workspace.md) |
+| How does a 580px column hold a wide release page? | [Linear changelog](references/products/linear-changelog.md) |
+| What keeps a table legible when every cell is editable? | [GitHub Projects](references/products/github-projects.md) |
+| How does a database fit into a document? | [Notion database views](references/products/notion-database-views.md) |
+| How can scope, input and selection share one small panel? | [GitHub Command Palette](references/products/github-command-palette.md) |
+| How do you separate a file path from a matched line? | [GitHub Code Search](references/products/github-code-search.md) |
+| Why is the product name smaller than the promise? | [Apple MacBook Air](references/products/apple-macbook-air.md) |
+| Why does the price read as a link underneath the photo? | [Airbnb pricing](references/products/airbnb-price-display.md) |
+| What makes a hosted field belong to the checkout? | [Stripe Payment Element](references/products/stripe-payment-element.md) |
+| How can a chart carry a serif title and dense labels? | [Our World in Data](references/products/our-world-in-data.md) |
+| What gives a plain start button its visual weight? | [GOV.UK registration](references/products/govuk-register-to-vote.md) |
+| How do the error border and focus outline coexist? | [GOV.UK error summary](references/products/govuk-error-summary.md) |
+| Where does the serif give way to the interface? | [Resend](references/products/resend.md) |
+| Where should a component preview stop inheriting styles? | [Storybook Controls](references/products/storybook-controls.md) |
 
 ## Apply a precedent
 
-Take the part of the example that explains the behavior. If browsing and playing can happen independently, use separate state for the selected collection and the playing track. The project may need a compact strip instead of Spotify's panels.
+Map the chosen relationship to project tokens. For example, preserve the ratio between headline and prose, the shared alignment axis, and the layer that moves. Use the named source and its version when describing an exact value. Label adaptations, including unmeasured breakpoints, font substitutions and suggested motion. Avoid importing brand assets by default. Compare real content at two widths and check reduced motion.
+
+For behavior, trace the state that changes. If browsing and playing can happen independently, use separate state for the selected collection and the playing track. The project may need a compact strip instead of Spotify's panels.
 
 Cite the relevant source when the user asks for research or a comparison. Keep the date on historical examples. A product's documented feature, the author's interpretation and a proposed change to the user's app carry different levels of evidence. Never infer a conversion lift or accessibility result from a picture.
 
-Resolve file paths from this skill directory. The [local sketches](assets/examples.html) demonstrate isolated decisions with sample data. Use [Liner integration](references/products/liner-theme.md) and the [scoped stylesheet](assets/liner-ui.css) only when adapting that theme.
+Resolve file paths from this skill directory. The [local sketches](assets/examples.html) include an Inspect design panel that reads the rendered sample. See the [example styles](assets/visual-studies.css) for local adaptations. Use [Liner integration](references/products/liner-theme.md) and the [scoped stylesheet](assets/liner-ui.css) only when adapting that theme.
 
 Test the primary path, one recovery, a narrow and a wide layout, and keyboard access where applicable. Use the project's existing checks. Report what changed, what you actually verified and anything still uncertain.
