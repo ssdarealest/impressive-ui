@@ -1,0 +1,117 @@
+/* Liner UI 1.0 • Example: <main data-liner data-lu-theme="dark">.
+   The default theme is light. Set data-lu-theme and data-lu-density on the same root.
+   Mount overlays inside this scope or repeat the attributes on the portal root. */
+[data-liner] {
+  color-scheme: light;
+  --lu-canvas: #E4E4E7;
+  --lu-surface: #FFFFFF;
+  --lu-raised: #F5F5F7;
+  --lu-panel: #EDEDF0;
+  --lu-ink: #18181B;
+  --lu-secondary: #45454C;
+  --lu-muted: #5C5C64;
+  --lu-stroke: #D4D4D8;
+  --lu-stroke-strong: #77777F;
+  --lu-accent: #C4E8A8;
+  --lu-on-accent: #10140D;
+  --lu-accent-ink: #335F1A;
+  --lu-focus: #416D29;
+  --lu-danger: #A21D36;
+  --lu-fill: rgb(0 0 0 / 5%);
+  --lu-hover: rgb(0 0 0 / 8%);
+  --lu-glass: rgb(255 255 255 / 94%);
+  --lu-font: Inter, system-ui, sans-serif;
+  --lu-display: "Roboto Flex", var(--lu-font);
+  --lu-caption: .8125rem;
+  --lu-body: .9375rem;
+  --lu-label: .875rem;
+  --lu-heading: clamp(1.375rem, 2.3vw, 1.875rem);
+  --lu-hero: clamp(2rem, 5.5vw, 5rem);
+  --lu-control: 8px;
+  --lu-item: 12px;
+  --lu-window: 20px;
+  --lu-gap-1: 4px;
+  --lu-gap-2: 8px;
+  --lu-gap-3: 12px;
+  --lu-gap-4: 16px;
+  --lu-gap-6: 24px;
+  --lu-gap-8: 32px;
+  --lu-inset: clamp(16px, 3vw, 24px);
+  --lu-section: 32px;
+  --lu-row: 52px;
+  --lu-target: 44px;
+  --lu-fast: 150ms;
+  --lu-enter: 200ms;
+  --lu-fade: 300ms;
+  --lu-ease: cubic-bezier(.22,1,.36,1);
+}
+[data-liner][data-lu-theme="dark"] {
+  color-scheme: dark;
+  --lu-canvas: #000000;
+  --lu-surface: #0A0A0A;
+  --lu-raised: #141414;
+  --lu-panel: #1A1A1A;
+  --lu-ink: #FFFFFF;
+  --lu-secondary: #C0C0C5;
+  --lu-muted: #A0A0A8;
+  --lu-stroke: #323236;
+  --lu-stroke-strong: #77777F;
+  --lu-accent: #DCF4CA;
+  --lu-on-accent: #10140D;
+  --lu-accent-ink: #DCF4CA;
+  --lu-focus: #B8E79A;
+  --lu-danger: #FF9BAA;
+  --lu-fill: rgb(255 255 255 / 7%);
+  --lu-hover: rgb(255 255 255 / 11%);
+  --lu-glass: rgb(22 22 24 / 94%);
+}
+[data-liner][data-lu-density="compact"] {
+  --lu-row: 40px;
+  --lu-target: 36px;
+  --lu-section: 24px;
+  --lu-body: .875rem;
+}
+@media (pointer: coarse), (max-width: 640px) {
+  [data-liner], [data-liner][data-lu-density="compact"] {
+    --lu-target: 44px;
+    --lu-row: 52px;
+    --lu-body: 1rem;
+    --lu-inset: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-liner] {
+    --lu-fast: 0ms;
+    --lu-enter: 0ms;
+    --lu-fade: 0ms;
+  }
+}
+[data-liner] .lu-surface {
+  background: var(--lu-surface);
+  color: var(--lu-ink);
+  border-radius: var(--lu-window);
+  padding: var(--lu-inset);
+  min-width: 0;
+}
+[data-liner] .lu-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lu-gap-2);
+  padding-inline: var(--lu-gap-4);
+  min-height: var(--lu-target);
+  min-width: var(--lu-target);
+  border: 1px solid transparent;
+  border-radius: var(--lu-control);
+  font: 600 var(--lu-label)/1.4 var(--lu-font);
+  background: var(--lu-accent);
+  color: var(--lu-on-accent);
+  cursor: pointer;
+  transition: transform var(--lu-fast) var(--lu-ease);
+}
+[data-liner] .lu-primary:disabled { cursor: not-allowed; opacity: .6; }
+[data-liner] .lu-primary:enabled:hover { box-shadow: inset 0 0 0 2px currentColor; }
+[data-liner] .lu-primary:focus-visible { outline: 3px solid var(--lu-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-liner] .lu-primary:enabled:active { transform: scale(.98); }
+}

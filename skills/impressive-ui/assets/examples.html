@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressive UI · Interaction studies</title>
+<link rel="stylesheet" href="liner-ui.css">
+<style>
+* {box-sizing:border-box}
+body {margin:0; color:#21241e; background:#f6f5ee; font:1rem/1.5 system-ui,sans-serif}
+main {width:min(95%,66rem); margin:auto; padding:clamp(18px,5vw,62px) 10px}
+header,nav,.row,footer {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+header {border-bottom:2px solid;padding-bottom:18px}
+h1,h2,h3,p {margin:0}
+h1 {font:600 1.2rem/1.2 system-ui;letter-spacing:-.05em}
+h1:before {content:"✳"; margin-right:.45rem;font-size:1.6rem;vertical-align:middle}
+small, .label {font:600 .76rem/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+nav {margin:26px 0}
+h2 {font:normal clamp(2rem,4vw,3.5rem)/1.05 Georgia,serif;letter-spacing:-.04em}
+h3 {font-size:clamp(1.4rem,3.5vw,2.3rem);line-height:1.12;letter-spacing:-.035em}
+p,li {max-width:60ch}
+button,input,select,summary {font:inherit;max-width:100%;color:inherit}
+button,input:not([type=checkbox],[type=radio]),select {min-height:44px;border-radius:7px;border:1px solid #77786e;padding:8px 14px;background:transparent}
+button,select,summary,label:has([type=radio],[type=checkbox]) {cursor:pointer}
+button:hover,summary:hover {text-decoration:underline}
+button.solid {background:#222a22;color:white;border-color:transparent}
+input[type=checkbox],input[type=radio] {width:20px;height:20px;vertical-align:middle;accent-color:#24562d}
+label {display:block;padding-block:8px}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+button.solid:focus-visible {outline-color:#25684b}
+article {padding:clamp(18px,5vw,60px);background:#fff;border-radius:14px;min-height:310px;overflow-wrap:anywhere}
+article>*+*,.stack>*+* {margin-top:18px}
+[hidden] {display:none!important}
+footer {align-items:flex-start;margin-top:24px}
+footer p {max-width:48ch;font-size:1.06rem}
+a {color:inherit;text-underline-offset:4px}
+footer a {font-weight:600}
+#liner {background:var(--lu-surface);color:var(--lu-ink)}
+#liner h3 {font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.065em}
+#liner h3 span {color:var(--lu-accent-ink)}
+#liner .row {position:relative}
+#liner .hero {display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:16px}
+#liner svg {width:100%;color:var(--lu-accent-ink)}
+#liner .last {border-top:1px solid var(--lu-stroke);padding-top:16px;color:var(--lu-secondary)}
+#theme {border-color:var(--lu-stroke-strong)}
+#apple {background:#e2eaf5}
+.prints {display:flex;align-items:flex-end;justify-content:center;gap:7%;padding:12px}
+.prints div {width:min(32%,150px);aspect-ratio:210/297;border:6px solid white;background:radial-gradient(circle at 65% 30%,#fdf6bf 0 12%,transparent 12.5%),linear-gradient(150deg,#fc8c61 58%,#943e25 58% 71%,#342427 71%);box-shadow:0 5px 14px #2930402e}
+.prints div+div {width:min(45.25%,212.14px)}
+.prints div.chosen {outline:2px solid #263862;outline-offset:5px}
+#start {border-left:8px solid #36705b}
+#errors form {max-width:30rem}
+#mail,#query,#label {display:block;width:100%}
+#summary {border-left:5px solid;padding:10px 14px;background:#fff2ed}
+#summary,#error {color:#9d2c16}
+#search {background:#e6e9e5}
+#results {padding:0; list-style:none}
+#results li,td,th {border-bottom:1px solid #c2c6c0;padding:10px 0}
+table {width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th:last-child,td:last-child {text-align:right}
+#data {background:#172e48;color:#f2f5fc}
+#value {font:normal clamp(2.5rem,6vw,5rem)/1.1 Georgia,serif;color:#c1e3ff}
+#data select {background:#172e48;border-color:#9bb5ce}
+fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
+#linear {background:#f4e6d7}
+#linear h3 {font-family:Georgia,serif;font-weight:normal;font-size:clamp(1.9rem,5vw,3.5rem)}
+#linear summary {padding:10px 0;border-top:1px solid}
+#controls {background:#eee9fa}
+#sample {background:white;border-radius:10px; padding:32px;font-weight:700;font-size:1.5rem;overflow-wrap:anywhere}
+#sample.compact {padding:12px;font-size:1rem}
+@media(max-width:600px){
+  #liner .hero {grid-template-columns:1fr}
+  #liner svg {grid-row:1;height:110px}
+  nav select,footer p {width:100%}
+  header small {font-size:.68rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Impressive UI</h1><small>Interaction studies</small></header>
+<nav aria-label="Studies">
+  <h2 id="title"></h2>
+  <select id="picker" aria-label="Choose an example">
+    <option value="liner">01 / Liner Desktop</option>
+    <option value="apple">02 / Apple MacBook Air</option>
+    <option value="start">03 / GOV.UK registration</option>
+    <option value="errors">04 / GOV.UK error summary</option>
+    <option value="search">05 / GitHub Code Search</option>
+    <option value="table">06 / GitHub Projects</option>
+    <option value="data">07 / Our World in Data</option>
+    <option value="checkout">08 / Stripe Payment Element</option>
+    <option value="linear">09 / Linear changelog</option>
+    <option value="controls">10 / Storybook Controls</option>
+  </select>
+</nav>
+<article id="liner" data-liner data-lu-theme="dark">
+  <div class="row"><small>Field recordings / 04</small><button id="theme">Light theme</button></div>
+  <div class="hero">
+    <div class="stack">
+      <h3>After<br><span>the rain</span></h3>
+      <p>Saigon, 5 AM · 12 min left</p>
+      <button id="resume" class="lu-primary">▶ &nbsp; Resume</button>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 380 260" fill="none" stroke="currentColor" stroke-width="1.6" id="rings"></svg>
+  </div>
+  <div class="row last"><span>Up next &nbsp; / &nbsp; First ferry</span><span>08:30</span></div>
+</article>
+<article id="apple" hidden>
+  <h3>Sunset print</h3>
+  <div class="prints" aria-hidden="true"><div id="a4" class="chosen"></div><div id="a3"></div></div>
+  <div class="row"><button id="small" aria-pressed="true">A4 · 210 × 297 mm</button><button id="large" aria-pressed="false">A3 · 297 × 420 mm</button></div>
+  <p id="order" role="status">A4 selected · $18</p>
+</article>
+<article id="start" hidden>
+  <small>Open studio / Membership</small>
+  <div id="intro" class="stack">
+    <h3>Apply for studio access</h3>
+    <p>For students who have completed the workshop induction. Allow about five minutes for this sample application.</p>
+    <p>Have your student ID and induction date ready.</p>
+    <button class="solid" id="begin">Start application →</button>
+  </div>
+  <div id="step" hidden class="stack">
+    <h3 tabindex="-1">Which studio?</h3>
+    <label><input type="radio" name="studio" checked> Printmaking</label>
+    <label><input type="radio" name="studio"> Ceramics</label>
+    <button id="back">Back to requirements</button>
+  </div>
+</article>
+<article id="errors" hidden>
+  <h3>Account email</h3>
+  <div id="summary" tabindex="-1" hidden><strong>Check the email address</strong><br><a href="#mail">Enter a valid email address.</a></div>
+  <form novalidate>
+    <label for="mail">Email address</label>
+    <input id="mail" type="email" required autocomplete="off">
+    <p id="error" hidden>Enter a valid email address.</p>
+    <div class="row" style="margin-top:18px"><button class="solid" id="save">Save example</button><span role="status" id="saved"></span></div>
+  </form>
+</article>
+<article id="search" hidden>
+  <h3>Photo archive</h3>
+  <label for="query">Search by title</label>
+  <input id="query" type="search" placeholder="Try “Pier”">
+  <div class="row"><label><input id="year" type="checkbox"> 2025 only</label><button id="clear">Clear year</button></div>
+  <ul id="results" aria-live="polite"></ul>
+</article>
+<article id="table" hidden>
+  <h3>Print queue</h3>
+  <p>Sort by deadline. The jobs keep their original dates.</p>
+  <table><thead><tr><th scope="col">Proof</th><th scope="col" aria-sort="none"><button id="sort">Due date ↕</button></th></tr></thead>
+    <tbody><tr><td>Coast</td><td>14 Jun</td></tr><tr><td>Orchid</td><td>08 Jun</td></tr><tr><td>High tide</td><td>21 Jun</td></tr></tbody>
+  </table>
+</article>
+<article id="data" hidden>
+  <div class="row"><small>Support / First response</small><select id="period" aria-label="Month"><option>June</option><option>May</option></select></div>
+  <h3>Median wait</h3>
+  <p id="value" role="status">18 minutes</p>
+  <p id="comparison">4 minutes faster than May</p>
+  <details><summary>How we measure this</summary><p>Time from opening a ticket to the first human reply, including nights. Sample support log for May and June.</p></details>
+</article>
+<article id="checkout" hidden>
+  <h3>Two festival passes</h3>
+  <fieldset><legend>Payment method</legend>
+    <label><input type="radio" name="pay" checked> Online</label>
+    <label><input type="radio" name="pay" id="pickup"> On arrival</label>
+  </fieldset>
+  <p id="method" role="status">Continue to the payment provider to complete your order.</p>
+  <strong>Total · USD 48</strong>
+</article>
+<article id="linear" hidden>
+  <small>Release 2.4 / 18 June</small>
+  <h3>Compare proofs side by side</h3>
+  <p>Choose two revisions in History and select Compare. Both pages now zoom together so you can spot small type changes.</p>
+  <details><summary>Two smaller fixes</summary>
+    <ul id="fixes"><li>Export keeps custom page names.</li><li>Print margins now accept decimal values.</li></ul>
+  </details>
+</article>
+<article id="controls" hidden>
+  <h3>Collection preview</h3>
+  <div id="sample">New collection</div>
+  <label for="label">Collection name</label>
+  <input id="label" value="New collection">
+  <div class="row"><label><input type="checkbox" id="compact"> Compact</label><button id="reset">Reset preview</button></div>
+</article>
+<footer>
+  <p id="note"></p>
+  <a id="study">Read the case study</a>
+</footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const studies = {
+  liner: ["Media library", "Try the theme switch. The title and Resume action carry the hierarchy even without artwork. Playback is simulated."],
+  apple: ["Product comparison", "Choose a print. Both sheets stay at the same scale so the size difference remains visible."],
+  start: ["Service onboarding", "Start, select a studio and go back. Your choice survives a second look at the requirements."],
+  errors: ["Form recovery", "Submit an empty field, then follow the error link. This sample keeps edits in memory."],
+  search: ["Search and filters", "Search for Pier and limit the year to 2025. Remove the filter without losing the search."],
+  table: ["Data tables", "Sort the queue twice. Only the view changes, and the column reports its current direction."],
+  data: ["Metric definition", "Switch months. When a prior period is missing, the comparison says so."],
+  checkout: ["Checkout", "Change methods. The instructions change while the total stays visible. No transaction is possible."],
+  linear: ["Editorial feeds", "Expand the fixes. One change gets a full explanation and smaller ones share a compact list."],
+  controls: ["Live previews", "Try a long title, change the density, then reset. These edits affect only this preview."],
+};
+function display() {
+  const hash = location.hash.slice(1);
+  const id = Object.hasOwn(studies, hash) ? hash : 'liner';
+  document.querySelectorAll('article').forEach(el => el.hidden = el.id !== id);
+  get('picker').value = id;
+  [get('title').textContent, get('note').textContent] = studies[id];
+  get('study').href = '../references/case-' + id + '.md';
+  document.title = studies[id][0] + ' · Impressive UI';
+}
+get('picker').onchange = e => { location.hash = e.target.value; };
+window.addEventListener('hashchange', display);
+display();
+
+for (let i = 0; i < 27; i++) {
+  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+  ring.setAttribute('cx', 105 + i * 6.5);
+  ring.setAttribute('cy', 130);
+  ring.setAttribute('rx', 56);
+  ring.setAttribute('ry', 114);
+  ring.setAttribute('transform', 'rotate(' + (i * 3 - 39) + ' ' + (105 + i * 6.5) + ' 130)');
+  get('rings').append(ring);
+}
+get('theme').onclick = () => {
+  const dark = get('liner').dataset.luTheme === 'dark';
+  get('liner').dataset.luTheme = dark ? 'light' : 'dark';
+  get('theme').textContent = dark ? 'Dark theme' : 'Light theme';
+};
+let playing = false;
+get('resume').onclick = () => {
+  playing = !playing;
+  get('resume').textContent = playing ? 'Ⅱ  Pause' : '▶  Resume';
+};
+for (const id of ['small', 'large']) {
+  get(id).onclick = () => {
+    const large = id === 'large';
+    get('a4').classList.toggle('chosen', !large);
+    get('a3').classList.toggle('chosen', large);
+    get('small').setAttribute('aria-pressed', String(!large));
+    get('large').setAttribute('aria-pressed', String(large));
+    get('order').textContent = large ? 'A3 selected · $27' : 'A4 selected · $18';
+  };
+}
+get('begin').onclick = () => {
+  get('intro').hidden = true;
+  get('step').hidden = false;
+  get('step').querySelector('h3').focus();
+};
+get('back').onclick = () => {
+  get('intro').hidden = false;
+  get('step').hidden = true;
+  get('begin').focus();
+};
+const email = get('mail');
+get('summary').querySelector('a').onclick = event => {
+  event.preventDefault();
+  email.focus();
+};
+get('save').form.onsubmit = event => {
+  event.preventDefault();
+  const valid = email.validity.valid;
+  get('summary').hidden = get('error').hidden = valid;
+  email.setAttribute('aria-invalid', String(!valid));
+  get('saved').textContent = valid ? 'Saved in this preview' : '';
+  if (valid) email.removeAttribute('aria-describedby');
+  else {
+    email.setAttribute('aria-describedby', 'error');
+    get('summary').focus();
+  }
+};
+email.oninput = () => { get('saved').textContent = ''; };
+
+function search() {
+  const titles = ['North Pier · 2024', 'Sunrise · 2025', 'River crossing · 2025'];
+  const matches = titles.filter(title =>
+    title.toLowerCase().includes(get('query').value.trim().toLowerCase()) &&
+    (!get('year').checked || title.endsWith('2025')));
+  if (!matches.length) matches.push('No matches. Try a broader search.');
+  get('results').replaceChildren(...matches.map(title => {
+    const li = document.createElement('li');
+    li.textContent = title;
+    return li;
+  }));
+}
+get('query').oninput = get('year').onchange = search;
+get('clear').onclick = () => { get('year').checked = false; search(); };
+search();
+get('sort').onclick = () => {
+  const head = get('sort').parentElement;
+  const asc = head.getAttribute('aria-sort') !== 'ascending';
+  head.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+  get('sort').textContent = asc ? 'Due date ↑' : 'Due date ↓';
+  const body = document.querySelector('tbody');
+  const day = row => parseInt(row.cells[1].textContent, 10);
+  body.append(...Array.from(body.rows).sort((a,b) => (day(a) - day(b)) * (asc ? 1 : -1)));
+};
+get('period').onchange = () => {
+  const june = get('period').value === 'June';
+  get('value').textContent = june ? '18 minutes' : '22 minutes';
+  get('comparison').textContent = june ? '4 minutes faster than May' : 'April data unavailable';
+};
+get('checkout').onchange = () => {
+  get('method').textContent = get('pickup').checked
+    ? 'Bring your reservation number to the festival desk.'
+    : 'Continue to the payment provider to complete your order.';
+};
+function preview() {
+  get('sample').textContent = get('label').value.trim() || 'Untitled';
+  get('sample').classList.toggle('compact', get('compact').checked);
+}
+get('compact').onchange = get('label').oninput = preview;
+get('reset').onclick = () => {
+  get('label').value = 'New collection';
+  get('compact').checked = false;
+  preview();
+};
+</script>
+</body>
+</html>
