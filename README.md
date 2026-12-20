@@ -14,7 +14,25 @@ npx skills add ssdarealest/impressive-ui
 
 For a specific agent, for example Codex, use `npx skills add ssdarealest/impressive-ui --skill impressive-ui -a codex`. Use `npx skills list` to check project installs. The pack has one entry point so the overview and all case studies travel together. Each study loads on demand.
 
-## Try it
+## Quick start
+
+Ask for the outcome and any constraints. The agent can choose a relevant study by task.
+
+| Goal | Prompt |
+|---|---|
+| Create a page | “Use impressive-ui to build a homepage for our publishing API. Let visitors edit a title and see its URL. Use our existing formatter.” |
+| Improve a screen | “Polish the orders page with impressive-ui. Keep our theme, sort state and filters. Test the longest customer name at 320px.” |
+| Adapt a reference | “Use impressive-ui to translate this screenshot into our component library. Explain which mobile behaviors you inferred.” |
+| Review without edits | “Audit the checkout with impressive-ui. Rank failures by impact and give a reproduction and retest for each.” |
+
+### Find a resource
+
+- [Visual direction](skills/impressive-ui/references/direction.md) shows four compositions for the same product and a method for translating a screenshot.
+- [Implementation recipes](skills/impressive-ui/references/patterns.md) cover wrapping toolbars, out-of-order search, interrupted saves and modal focus.
+- [Browser diagnostics](skills/impressive-ui/references/diagnostics.md) explain how to use the [read-only script](skills/impressive-ui/scripts/inspect-ui.js) in DevTools or a Playwright test. It flags potential problems for manual review.
+- For a hands-on tour, open the examples from a local checkout, then use Previous, Next or the study picker. Each example links to the full study.
+
+### More prompts
 
 > Use impressive-ui to redesign our podcast library. Adapt Liner's featured item, keep our brand colors and restore the listener's place when they go back. Implement and test the narrow layout.
 
@@ -29,6 +47,8 @@ For a specific agent, for example Codex, use `npx skills add ssdarealest/impress
 **Keep evidence and action together.** Pair the choice with the product difference, required effort, metric definition or correction that makes it intelligible.
 
 **Design the way back.** A good path includes the user's second attempt. Preserve state through edits, filter changes, loading, navigation and recoverable failures.
+
+**Make the next step discoverable.** An editable example helps visitors see the result before they start. An explicit navigation control helps them browse. A command palette gives repeat users a faster path to familiar actions.
 
 ## Case studies
 
@@ -46,8 +66,11 @@ Each study separates source observations from a worked adaptation, explains a tr
 | 08 | [Stripe Payment Element](skills/impressive-ui/references/case-checkout.md) | Checkout | [Source](https://docs.stripe.com/payments/payment-element) |
 | 09 | [Linear changelog](skills/impressive-ui/references/case-linear.md) | Editorial feeds | [Source](https://linear.app/changelog) |
 | 10 | [Storybook Controls](skills/impressive-ui/references/case-controls.md) | Live previews | [Source](https://storybook.js.org/docs/essentials/controls) |
+| 11 | [Resend](skills/impressive-ui/references/case-landing.md) | Product homepage | [Source](https://resend.com/) |
+| 12 | [GitHub Command Palette](skills/impressive-ui/references/case-commands.md) | Keyboard actions | [Source](https://docs.github.com/en/get-started/accessibility/github-command-palette) |
+| 13 | [W3C disclosure navigation](skills/impressive-ui/references/case-navigation.md) | Responsive navigation | [Source](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) |
 
-Open [examples.html](skills/impressive-ui/assets/examples.html) from a local checkout or downloaded copy in a browser. GitHub displays the source. The ten interactive sketches work offline, with synthetic data and no build step. They isolate one idea each. They are independent examples, without production integrations or third-party artwork.
+Open [examples.html](skills/impressive-ui/assets/examples.html) from a local checkout or downloaded copy in a browser. GitHub displays the source. The thirteen interactive sketches work offline, with synthetic data and no build step. They isolate one idea each. They are independent examples, without production integrations or third-party artwork.
 
 For a Liner-inspired component, see the [scoped stylesheet](skills/impressive-ui/assets/liner-ui.css) and [integration notes](skills/impressive-ui/references/integration.md). The broader skill works with your existing design system.
 

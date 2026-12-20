@@ -12,10 +12,17 @@ assert name == skill.name and re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', name) and l
 assert 1 <= len(fields['description']) <= 1024
 assert len(body.splitlines()) < 500
 cases = sorted((skill / 'references').glob('case-*.md'))
-assert len(cases) >= 10
+assert len(cases) >= 13
+examples = (skill / 'assets/examples.html').read_text(encoding='utf8')
+keys = [f.stem.removeprefix('case-') for f in cases]
+assert sorted(re.findall(r'<article id="([a-z-]+)"', examples)) == keys
+assert sorted(re.findall(r'<option value="([a-z-]+)">', examples)) == keys
+assert len(re.findall(r' id="([^"]+)"', examples)) == len(set(re.findall(r' id="([^"]+)"', examples)))
 readme = (root / 'README.md').read_text(encoding='utf8')
 for file in cases:
     content = file.read_text(encoding='utf8')
+    key = file.stem.removeprefix('case-')
+    assert f'../assets/examples.html#{key})' in content, file
     assert file.name in body and file.name in readme, file
     assert '](https://' in content, file
     for section in ['Observed', 'Adapt', 'Trade-off', 'Verify']:
@@ -29,5 +36,5 @@ for file in root.rglob('*.md'):
         assert target.is_relative_to(skill if skill in file.parents else root), link
 for file in skill.rglob('*'):
     if file.is_file() and file.name != 'SKILL.md':
-        assert str(file.relative_to(skill)) in body, file
+        assert file.relative_to(skill).as_posix() in body, file
 print(f'{name} · {len(cases)} indexed studies · metadata and local links OK')

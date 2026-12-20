@@ -74,13 +74,40 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   nav select,footer p {width:100%}
   header small {font-size:.68rem}
 }
+#landing {background:#172d25;color:#fffdf2;display:grid;gap:clamp(20px,5vw,64px);align-items:center;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+#landing h3 {font:normal clamp(2.5rem,5vw,4rem)/1.02 Georgia,serif;letter-spacing:-.045em}
+#landing em,#slug {color:#ccfa9d}
+#landing .stack {min-width:0;margin:0}
+#landing #headline,#launch,#findCommand {width:100%}
+#landing #headline {border-color:#99b4a2;background:#223c31}
+#landing button {border-color:#99b4a2}
+#landing output {display:block;font:1.12rem/1.5 monospace;min-height:3em}
+#commands {background:#e6edf7}
+#launch {background:white;max-width:24rem;text-align:left}
+#palette {width:min(28rem,92vw);max-height:86dvh;overflow:auto;overflow-wrap:anywhere;border:0;border-radius:14px;padding:22px;color:#18253c}
+#palette::backdrop {background:rgb(8 16 34 / 55%)}
+#palette button[data-density] {display:block;width:100%;margin-block:10px;text-align:left}
+#palette button[data-density]:is(:hover,:focus-visible) {background:#e3edff}
+#proofs {padding:0;list-style:none}
+#proofs li {border-bottom:1px solid #8997a9;padding:14px 0}
+#proofs.compact li {padding:5px 0}
+#navigation {background:#ffeacc}
+#navigation h3 {font:normal clamp(2rem,5vw,4rem)/1.02 Georgia,serif;letter-spacing:-.045em}
+#guideNav {display:block;margin:0;padding-bottom:1rem;border-bottom:1px solid}
+#destinations {margin:16px 0 0;padding:0;list-style:none}
+#destinations a {display:block;padding-block:12px}
+#browse::after {content:" +"}
+#browse[aria-expanded=true]::after {content:" −"}
+#guideNav button {border-color:currentColor}
+#pager {display:flex;gap:8px;flex-wrap:wrap}
+#pager button {font-size:.9rem}
 </style>
 </head>
 <body>
 <main>
 <header><h1>Impressive UI</h1><small>Interaction studies</small></header>
 <nav aria-label="Studies">
-  <h2 id="title"></h2>
+  <h2 id="title" aria-live="polite"></h2>
   <select id="picker" aria-label="Choose an example">
     <option value="liner">01 / Liner Desktop</option>
     <option value="apple">02 / Apple MacBook Air</option>
@@ -92,7 +119,11 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
     <option value="checkout">08 / Stripe Payment Element</option>
     <option value="linear">09 / Linear changelog</option>
     <option value="controls">10 / Storybook Controls</option>
+    <option value="landing">11 / Resend</option>
+    <option value="commands">12 / GitHub Command Palette</option>
+    <option value="navigation">13 / W3C Navigation</option>
   </select>
+  <div id="pager"><button id="prev">Previous</button><button id="next">Next</button></div>
 </nav>
 <article id="liner" data-liner data-lu-theme="dark">
   <div class="row"><small>Field recordings / 04</small><button id="theme">Light theme</button></div>
@@ -182,6 +213,46 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
   <input id="label" value="New collection">
   <div class="row"><label><input type="checkbox" id="compact"> Compact</label><button id="reset">Reset preview</button></div>
 </article>
+<article id="landing" hidden>
+  <div class="stack">
+    <small>Publishing API / Slug builder</small>
+    <h3>Turn a headline into a <em>clean URL.</em></h3>
+    <p>Try a title in any language. Spaces and punctuation become dashes.</p>
+  </div>
+  <div class="stack">
+    <label for="headline">Article title</label>
+    <input id="headline" value="New   studio hours!" maxlength="160">
+    <output for="headline"><span id="slugPrefix">/posts/</span><span id="slug">new-studio-hours</span></output>
+    <button id="resetTitle">Restore example</button>
+  </div>
+</article>
+<article id="commands" hidden>
+  <div class="row"><h3>Proofs</h3><span id="currentDensity" role="status">Comfortable</span></div>
+  <button id="launch" aria-haspopup="dialog">Find a command…</button>
+  <ul id="proofs"><li>01 &nbsp; Coast</li><li>02 &nbsp; Orchid</li><li>03 &nbsp; High tide</li></ul>
+  <dialog id="palette" aria-labelledby="commandTitle">
+    <div class="row"><strong id="commandTitle">Proofs / Commands</strong><button id="dismiss">Close</button></div>
+    <label for="findCommand">Filter actions</label>
+    <input type="text" id="findCommand" autofocus autocomplete="off">
+    <button data-density="Compact">Use compact rows</button>
+    <button data-density="Comfortable">Use comfortable rows</button>
+    <p role="status" id="emptyCommands" hidden>No matches. Try “rows”.</p>
+  </dialog>
+</article>
+<article id="navigation" hidden>
+  <nav id="guideNav" aria-label="Field guides">
+    <div class="row"><small>Field guides</small>
+      <button id="browse" aria-expanded="false" aria-controls="destinations">Browse guides</button>
+    </div>
+    <ul id="destinations" hidden>
+      <li><a href="#liner">Media library</a></li>
+      <li><a href="#landing">Product homepage</a></li>
+      <li><a href="#search">Photo search</a></li>
+    </ul>
+  </nav>
+  <h3>Find your next pattern.</h3>
+  <p>Open the list to jump to another study, or press Escape to stay here.</p>
+</article>
 <footer>
   <p id="note"></p>
   <a id="study">Read the case study</a>
@@ -190,6 +261,9 @@ fieldset {border:1px solid #b1b8b1;border-radius:8px;min-width:0}
 <script>
 const get = id => document.getElementById(id);
 const studies = {
+  landing: ["Product homepage", "Replace the title to see a URL slug. This formatter runs locally and does not reserve an address."],
+  commands: ["Command palette", "Filter the actions, then use Tab and Enter to change the list density. Escape returns to the launcher."],
+  navigation: ["Site navigation", "Browse guides reveals ordinary links. Try Tab and Escape. The page expands in place."],
   liner: ["Media library", "Try the theme switch. The title and Resume action carry the hierarchy even without artwork. Playback is simulated."],
   apple: ["Product comparison", "Choose a print. Both sheets stay at the same scale so the size difference remains visible."],
   start: ["Service onboarding", "Start, select a studio and go back. Your choice survives a second look at the requirements."],
@@ -210,7 +284,17 @@ function display() {
   get('study').href = '../references/case-' + id + '.md';
   document.title = studies[id][0] + ' · Impressive UI';
 }
-get('picker').onchange = e => { location.hash = e.target.value; };
+function choose(id) {
+  history.pushState(null, '', '#' + id);
+  display();
+}
+get('picker').onchange = e => choose(e.target.value);
+function stepBy(delta) {
+  const picker = get('picker');
+  choose(picker.options[(picker.selectedIndex + delta + picker.length) % picker.length].value);
+}
+get('prev').onclick = () => stepBy(-1);
+get('next').onclick = () => stepBy(1);
 window.addEventListener('hashchange', display);
 display();
 
@@ -315,6 +399,62 @@ get('reset').onclick = () => {
   get('label').value = 'New collection';
   get('compact').checked = false;
   preview();
+};
+
+function updateSlug() {
+  const result = get('headline').value.normalize('NFC').toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  get('slugPrefix').hidden = !result;
+  get('slug').textContent = result || 'Enter a title';
+}
+get('headline').oninput = updateSlug;
+get('resetTitle').onclick = () => {
+  get('headline').value = get('headline').defaultValue;
+  updateSlug();
+};
+const palette = get('palette');
+const densityActions = Array.from(palette.querySelectorAll('[data-density]'));
+function filterCommands() {
+  const term = get('findCommand').value.trim().toLowerCase();
+  for (const button of densityActions) button.hidden = !button.textContent.toLowerCase().includes(term);
+  get('emptyCommands').hidden = densityActions.some(button => !button.hidden);
+}
+get('findCommand').oninput = filterCommands;
+get('launch').onclick = () => {
+  get('findCommand').value = '';
+  filterCommands();
+  palette.showModal();
+};
+get('dismiss').onclick = () => palette.close();
+palette.onclose = () => get('launch').focus();
+for (const button of densityActions) {
+  button.onclick = () => {
+    get('currentDensity').textContent = button.dataset.density;
+    get('proofs').classList.toggle('compact', button.dataset.density === 'Compact');
+    palette.close();
+  };
+}
+function showLinks(open) {
+  get('browse').setAttribute('aria-expanded', String(open));
+  get('destinations').hidden = !open;
+}
+get('browse').onclick = () => showLinks(get('destinations').hidden);
+get('guideNav').onkeydown = e => {
+  if (e.key === 'Escape' && !get('destinations').hidden) {
+    showLinks(false);
+    get('browse').focus();
+  }
+};
+get('guideNav').onfocusout = e => {
+  if (!get('guideNav').contains(e.relatedTarget)) showLinks(false);
+};
+get('destinations').onclick = e => {
+  const link = e.target.closest('a');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  showLinks(false);
+  choose(link.hash.slice(1));
+  get('picker').focus();
 };
 </script>
 </body>
